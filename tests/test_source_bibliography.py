@@ -19,7 +19,10 @@ def test_cldf_page_locators_resolve_base_key_from_extra_intake(tmp_path: Path):
     assert 'other_Genetti[130]' in refs  # resolving never rewrites form provenance
 
 
-def test_snapshot_citation_is_exported_without_inventing_dump_date_or_license(tmp_path: Path):
+def test_snapshot_citation_is_exported_without_inventing_dump_date_or_license(tmp_path: Path, monkeypatch):
+    # Reviewed source-term overrides bind to the real accepted records; keep them out of this fixture.
+    from arcaverborum import source_terms
+    monkeypatch.setattr(source_terms, 'DATA', tmp_path / 'no-overrides')
     extra = tmp_path / 'wiktionary'
     extra.mkdir()
     dump = tmp_path / 'dump.gz'

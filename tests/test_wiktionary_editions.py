@@ -30,6 +30,11 @@ def test_full_native_transport_keeps_senses_variants_and_sound_labels(tmp_path, 
                                         license='https://creativecommons.org/licenses/by-sa/4.0/')]))
     monkeypatch.setattr(source, 'MANIFEST', manifest)
     monkeypatch.setattr(source, 'ROOT', tmp_path)  # No local/generated intake required.
+    # Glottolog is a frozen input that is never downloaded implicitly; use a fixture.
+    from arcaverborum.glottolog import GlottologEntry
+    lepcha = GlottologEntry(glottocode='lepc1244', name='Lepcha', iso639p3='lep', macroarea='Eurasia',
+                            latitude=None, longitude=None, family='Sino-Tibetan')
+    monkeypatch.setattr(source, 'load_glottolog', lambda: {'lepc1244': lepcha, 'iso:lep': lepcha})
     output = tmp_path / 'stage'
     counts = source.stage('fr', archive, output)
     assert counts['lexical_entries'] == 3 and counts['native_senses'] == 4
