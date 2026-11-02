@@ -14,6 +14,29 @@ Zenodo → paper.** This is an immediate task.
 queue, NXT-05, new expansion) start before then. The `A` baseline is data commit
 `2ca6d8de2` (RC4 state) plus the licence-metadata fixes in §6.
 
+## Progress (2026-11-02)
+
+Checklist steps 1–5 are done; step 6 (Tiago's review) is next.
+
+- **Build integrity:** `update` fails on any failed variety, `aggregate` refuses
+  stale or unbuilt constructions, three source-less identities are `dormant`,
+  Glottolog/Concepticon never download implicitly, merkmal is pinned and
+  dependencies are locked. A full rebuild after these changes was
+  byte-identical (7,377 generated files and the aggregate).
+- **Licences:** reviewed overrides for legacy Wiktionary and
+  `luangthongkumkaren`; the top-20 audit (67.8% of records) found no
+  discrepancies.
+- **Snapshot and proof:** the accepted-inputs snapshot is 127 MB (1.08 GB
+  uncompressed). The clean-room proof first exposed two hidden inputs (the
+  hash-pinned raw tables of three guarded cognacy-scope datasets, and the
+  Wiktionary bibliography); with both added, 32,511 of 32,511 derived files
+  (variety builds, aggregate, full site) are byte-identical.
+- **Release tooling:** three-tier schema-A builder with CLDF export and
+  integrity check, site bundle and sealing scripts, new Zenodo deposit.
+- **Staging:** `~/work/chl/arcaverborum-staging/` holds `arcaverborum`
+  (9,287 files; 640 tests pass with no local data), `.github-repo` (the
+  `.github` repo), `site`, `live` and `paper`, each a single commit.
+
 ## 1. What the project is (positioning for org, README and paper)
 
 - A **curated selection and harmonization layer built on top of** Lexibank,
