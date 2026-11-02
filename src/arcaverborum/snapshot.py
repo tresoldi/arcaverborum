@@ -43,6 +43,7 @@ WHOLE_FILES = [
     "intake/lexibank/sources.bib",
     "intake/wiktionary/languages.csv",
     "intake/wiktionary/metadata.csv",
+    "intake/wiktionary/sources.bib",
     "intake/wiktionary/parameters_raw.csv",
     "raw/glottolog/languages.csv",
     "raw/concepticon/concepticon.tsv",

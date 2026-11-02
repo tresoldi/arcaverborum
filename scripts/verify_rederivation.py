@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -56,7 +57,8 @@ def main(argv=None) -> int:
     ap.add_argument("workdir", type=Path)
     ap.add_argument("--reference", type=Path, default=ROOT)
     ap.add_argument("--ref", default="HEAD", help="git revision to export (default HEAD)")
-    ap.add_argument("--web", action="store_true", help="Also rebuild and compare lexical site data")
+    ap.add_argument("--web", action="store_true", 
+                    help="Also rebuild and compare all site data (lexical, concept rows, colexification, communities)")
     ap.add_argument("--build-date", default="2026-11-02")
     ap.add_argument("--report", type=Path)
     args = ap.parse_args(argv)
@@ -72,6 +74,7 @@ def main(argv=None) -> int:
         tar.extractall(work, filter="data")
     tar_path.unlink()
     manifest = unpack(args.snapshot, work)
+    shutil.rmtree(work / "web" / "data", ignore_errors=True)  # generated; never an input
 
     env = dict(os.environ, PYTHONPATH=str(work / "src"), ARCA_BUILD_DATE=args.build_date,
                http_proxy="http://127.0.0.1:9", https_proxy="http://127.0.0.1:9",
@@ -82,7 +85,7 @@ def main(argv=None) -> int:
     timings["aggregate"] = run([sys.executable, "build.py", "aggregate"], work, env, log)
     if args.web:
         timings["web"] = run([sys.executable, "scripts/build_research_web.py", "--root", str(work),
-                              "--output", str(work / "web/data")], work, env, log)
+                              "--with-communities"], work, env, log)
 
     ref = derived(args.reference.resolve(), args.web)
     new = derived(work, args.web)

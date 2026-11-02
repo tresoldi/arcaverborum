@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from arcaverborum.snapshot import pack  # noqa: E402
 
 EXCLUDE = {"README.md", "tests", "notices", "CNAME", "core.html", "app.js", "arca-core.sqlite.gz", "BUILD_INFO"}
+BUILD_DIRS = ("colexification", "colexification-graphs", "colexification-communities", "concept-rows")
 BANNER_STYLE = ("background:#fff3cd;color:#3d2f00;border-bottom:1px solid #d4b106;padding:.5rem 1rem;"
                 "font:14px/1.4 system-ui,sans-serif")
 
@@ -41,6 +42,7 @@ def banner(revision: str) -> str:
 def assemble(web: Path, target: Path, channel: str, ident: str, release_dir: Path | None = None) -> None:
     if not (web / "data" / "manifest.json").exists():
         raise SystemExit("web/data is not built; run scripts/build_research_web.py first")
+    referenced = (web / "data" / "manifest.json").read_text(encoding="utf-8")
     for item in sorted(web.iterdir()):
         if item.name in EXCLUDE:
             continue
@@ -49,6 +51,11 @@ def assemble(web: Path, target: Path, channel: str, ident: str, release_dir: Pat
             shutil.copytree(item, dest)
         else:
             shutil.copyfile(item, dest)
+    # Content-addressed build directories that the data manifest no longer references are stale.
+    for family in BUILD_DIRS:
+        for build in sorted((target / "data" / family).glob("*")) if (target / "data" / family).exists() else []:
+            if build.is_dir() and build.name not in referenced:
+                shutil.rmtree(build)
     index = target / "index.html"
     text = index.read_text(encoding="utf-8")
     text = text.replace(' · <a href="core.html">Previous Core explorer</a>', "")
