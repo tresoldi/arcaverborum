@@ -43,9 +43,9 @@ queue, NXT-05, new expansion) start before then. The `A` baseline is data commit
 
 | Repo | Visibility | Contents |
 | --- | --- | --- |
-| `arcaverborum/arcaverborum` | public | pipeline code, tests, curated data (`varieties/`, `src/arcaverborum/data/` incl. the concept catalog), current specs, `docs/evidence/` |
-| `arcaverborum/site` | public | static explorer code; deploys the **latest release** to `arcaverborum.org` |
-| `arcaverborum/live` | public | deploy-only; builds from the main repo's `master` → `live.arcaverborum.org` |
+| `arcaverborum/arcaverborum` | public | pipeline code, tests, curated data (`varieties/`, `src/arcaverborum/data/` incl. the concept catalog), explorer code (`web/`), current specs, cited evidence |
+| `arcaverborum/site` | public | deploy-only; deploys the **latest release's** sealed site bundle to `arcaverborum.org` |
+| `arcaverborum/live` | public | deploy-only; deploys the rolling `master` site bundle → `live.arcaverborum.org` |
 | `arcaverborum/paper` | **private** (Free plan) | MDPI *Data* manuscript |
 | `arcaverborum/.github` | public | org profile, CONTRIBUTING, AI policy, code of conduct, PR/issue templates |
 
@@ -54,11 +54,12 @@ queue, NXT-05, new expansion) start before then. The `A` baseline is data commit
   kind** (this applies to all commits until Tiago decides otherwise).
 - The concept catalog stays in the main repo; it gets split out only if someone
   outside wants to reuse it.
-- **Evidence carried over:** 901 tracked files under `varieties/` reference 92
-  distinct `docs/` paths. Those 92 files move into `docs/evidence/` in the new
-  repo and the references are rewritten, so every accepted decision can be
-  understood from the repo that holds it. CI checks that every `docs/` path
-  referenced from `varieties/` exists.
+- **Evidence carried over:** the 118 `docs/` files referenced from
+  `varieties/`, `src/` and `tests/` move with the repo **at their original
+  paths** (implementation decision, 2026-11-02: 611 published records cite
+  them in their `Comment` text, so moving them would change the data). New
+  evidence goes under `docs/evidence/`. CI checks that every referenced
+  `docs/` path exists.
 - Also carried over: README, ONBOARDING, CONTEXT, `BESTOF_SPECIFICATION`,
   `CONCEPTS_SPECIFICATION`, `CURATION_WORKFLOW_SPECIFICATION`, `CONCEPT_ENTRIES`,
   `WORDNET`, `COLEXIFICATION`, a rewritten STATUS, and this plan as
@@ -136,11 +137,17 @@ queue, NXT-05, new expansion) start before then. The `A` baseline is data commit
     no other source appears;
   - the accepted-inputs snapshot (it follows `-full` terms and says so),
     manifest, checksums and datasheet.
+- **Cutting a release** runs on the maintainer's full workspace (it needs the
+  complete intake to export the snapshot); see `docs/RELEASES.md`. A
+  tag-triggered release workflow is post-launch.
 - **One release path:** `build.py release` currently builds the historical Core
   product. It is replaced by the schema-A builder: native tables, CLDF export
   validated independently (foreign keys, sources, cognate namespaces), and the
   three tiers.
-- **Site:** `arcaverborum.org` serves the latest release by default;
+- **Site:** the explorer code stays in the main repo (`web/`), and CI seals
+  code and data from one commit into a site bundle, so `site` and `live` are
+  deploy-only (implementation decision, 2026-11-02: avoids deploying code and
+  data from different revisions). `arcaverborum.org` serves the latest release by default;
   `live.arcaverborum.org` serves `master` with a banner showing the data
   revision and the latest release. Each site links to the other. Older
   releases are archived on Zenodo, not hosted.
@@ -224,9 +231,11 @@ RC4 accepted records by declared licence (226 sources):
 - **Legacy Wiktionary (141,050 records):** declared CC BY-SA 4.0 with per-entry
   URLs. The declaration **states that the dump date was not recorded**; no
   snapshot date is invented.
-- **`luangthongkumkaren`:** the ND in the CLDF metadata is an error; the
-  authors approved Tiago's correction (fixed in their next release). Recorded
-  as CC BY-NC 4.0 in a source-terms override that cites the approval.
+- **`luangthongkumkaren`:** the ND in the CLDF metadata is an error. The
+  author states CC BY-SA (e-mail, 2026-11-02); the JSEALS publication notice
+  reads "Creative Commons Attribution Licence". Recorded as **CC BY-SA 4.0**
+  (the more restrictive reading) in a source-terms override bound to both
+  statements.
 - **`kogansemitic`, `williamsonbenuecongo` (23,261 records):** kept on both
   sites, in `-full` and in the snapshot, flagged `missing_declaration`. This
   is an accepted risk, decided knowingly. The letters to the rights holders
