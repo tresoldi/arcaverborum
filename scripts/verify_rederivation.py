@@ -57,7 +57,7 @@ def main(argv=None) -> int:
     ap.add_argument("workdir", type=Path)
     ap.add_argument("--reference", type=Path, default=ROOT)
     ap.add_argument("--ref", default="HEAD", help="git revision to export (default HEAD)")
-    ap.add_argument("--web", action="store_true", 
+    ap.add_argument("--web", action="store_true",
                     help="Also rebuild and compare all site data (lexical, concept rows, colexification, communities)")
     ap.add_argument("--build-date", default="2026-11-02")
     ap.add_argument("--report", type=Path)
