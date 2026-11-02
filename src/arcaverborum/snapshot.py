@@ -9,6 +9,7 @@ complete build workspace::
     intake/wiktionary/{forms,languages,parameters_raw,metadata,pronunciations}.csv
     raw/glottolog/languages.csv
     raw/concepticon/concepticon.tsv
+    raw/lexibank/<dataset>/cldf/{forms,cognates}.csv   (guarded cognacy scope)
     SNAPSHOT.json
 
 Form rows are selected by the exact ``(glottocode, dataset)`` keys that
@@ -47,6 +48,18 @@ WHOLE_FILES = [
     "raw/concepticon/concepticon.tsv",
 ]
 FORMS_FILES = ["intake/lexibank/forms.csv", "intake/wiktionary/forms.csv"]
+
+
+def guarded_cognacy_files(root: Path) -> list[str]:
+    """Raw CLDF tables that the build re-reads, hash-pinned, to repair cognacy scope.
+
+    See ``sources/cognacy_scope.py``: datasets whose policy has
+    ``emission_guard = true`` are read from ``raw/lexibank/<dataset>/cldf/``.
+    """
+    path = Path(root) / "src/arcaverborum/data/cognacy_scope_policies.csv"
+    with path.open(encoding="utf-8", newline="") as handle:
+        guarded = sorted(r["dataset"] for r in csv.DictReader(handle) if r.get("emission_guard") == "true")
+    return [f"raw/lexibank/{d}/cldf/{t}" for d in guarded for t in ("forms.csv", "cognates.csv")]
 
 
 def input_keys(av_ids, varieties_root: Path, catalog: dict) -> set[tuple[str, str]]:
@@ -154,7 +167,7 @@ def export(root: Path, output: Path, *, git_commit: str = "") -> dict:
     if (root / rel).exists():
         counts[rel] = _filter_csv(root / rel, output / rel,
                                   lambda row, index: row[index["source_form_id"]] in wiktionary_forms)
-    for rel in WHOLE_FILES:
+    for rel in WHOLE_FILES + guarded_cognacy_files(root):
         src = root / rel
         if not src.exists():
             raise FileNotFoundError(src)

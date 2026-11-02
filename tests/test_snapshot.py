@@ -65,3 +65,15 @@ def test_pack_is_deterministic_and_unpack_verifies(tmp_path):
     pack(tree, tmp_path / "bad.tar.gz")
     with pytest.raises(ValueError, match="corrupted"):
         unpack(tmp_path / "bad.tar.gz", tmp_path / "unpacked2")
+
+
+def test_guarded_cognacy_sources_are_snapshot_inputs(tmp_path):
+    from arcaverborum.snapshot import guarded_cognacy_files
+
+    data = tmp_path / "src/arcaverborum/data"
+    data.mkdir(parents=True)
+    (data / "cognacy_scope_policies.csv").write_text(
+        "dataset,policy,forms_sha256,cognates_sha256,evidence,emission_guard\n"
+        "kept,structured_only,a,b,e,true\nignored,structured_only,a,b,e,\n")
+    assert guarded_cognacy_files(tmp_path) == ["raw/lexibank/kept/cldf/forms.csv",
+                                               "raw/lexibank/kept/cldf/cognates.csv"]
