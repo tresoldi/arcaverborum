@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downloads — Arca Verborum</title>
-<meta name="description" content="Download a reproducible, source-scoped lexical dataset with original attribution, reviewed source terms and typed WordNet links.">
+<meta name="description" content="Download Arca Verborum releases in three licence tiers, with the accepted-inputs snapshot that rebuilds them.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -18,33 +18,23 @@
 <a class="skip" href="#downloads">Skip to downloads</a>
 <div class="wrap downloads">
 <header><h1>Arca Verborum <span class="research-label">Downloads</span></h1>
-<nav aria-label="Project"><a href="./">Research explorer</a><a href="core.html">Previous Core explorer</a><a href="https://github.com/tresoldi/arcaverborum">Repository</a></nav></header>
+<nav aria-label="Project"><a href="./">Research explorer</a><a href="https://github.com/arcaverborum/arcaverborum">Repository</a><a href="https://github.com/arcaverborum/arcaverborum/releases">All releases</a></nav></header>
 <main id="downloads">
-<h2>Reviewed sources · 2026-11-02</h2>
-<p><strong>13,230 lexical records across 47 accepted constructions</strong>, selected from four sources whose exact snapshots and terms have been reviewed. The CSV tables retain the accepted readings, native senses, mappings, source-specific cognacy and provenance. Each row adds its source license.</p>
-<p><a class="download-link" href="https://github.com/tresoldi/arcaverborum/releases/download/reviewed-sources-2026-11-02/arca-reviewed-sources-2026-11-02.tar.gz">Download CSV archive · 5.5 MB</a></p>
-<p><a href="https://github.com/tresoldi/arcaverborum/releases/download/reviewed-sources-2026-11-02/README.txt">Read before reuse</a> · <a href="https://github.com/tresoldi/arcaverborum/releases/download/reviewed-sources-2026-11-02/manifest.json">File manifest</a> · <a href="https://github.com/tresoldi/arcaverborum/releases/download/reviewed-sources-2026-11-02/archive-sha256.txt">SHA256 checksum</a> · <a href="https://github.com/tresoldi/arcaverborum/releases/tag/reviewed-sources-2026-11-02">Release and assets</a></p>
-<p>This source-scoped collection differs from the explorer’s All accepted varieties, its Core-source preset, and the historical Core release. A construction may represent a language, dialect, historical stage or specialist register. Its inclusion here does not imply that all of its explorer records are included.</p>
-<h2>Included sources and terms</h2>
-<div class="scroll" role="region" aria-label="Included sources" tabindex="0"><table>
-<thead><tr><th scope="col">Source</th><th scope="col">Records</th><th scope="col">Terms</th></tr></thead>
+<!--RELEASE-SECTION-->
+<h2>Choosing a tier</h2>
+<p>Every release is identified by its schema letter and date (for example <code>A-2026-11-10</code>) and comes in three tiers built from the same commit. Licensing is per source and per row: each record carries its source’s terms in the <code>License</code> and <code>terms_status</code> columns, and each archive has a <code>LICENSES.md</code>.</p>
+<div class="scroll" role="region" aria-label="Release tiers" tabindex="0"><table>
+<thead><tr><th scope="col">Tier</th><th scope="col">Contains</th><th scope="col">Use when</th></tr></thead>
 <tbody>
-<tr><td>UraLex</td><td>9,968</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td></tr>
-<tr><td>LexiRumah-original</td><td>1,790</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td></tr>
-<tr><td>French Wiktionary, pinned October 2026 edition</td><td>1,434</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td></tr>
-<tr><td>Kipeá original transcriptions, Mamiani 1699</td><td>38</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for Arca transcriptions; underlying printed work public domain</td></tr>
+<tr><td><code>by</code></td><td>Records under CC BY 4.0 or in the public domain</td><td>Attribution must be the only condition (including commercial reuse)</td></tr>
+<tr><td><code>redistributable</code></td><td>All records whose source declares redistributable terms (adds CC BY-SA, CC BY-NC, CC BY-NC-SA, GPL)</td><td>Research use that can honour NonCommercial and ShareAlike conditions row by row</td></tr>
+<tr><td><code>full</code></td><td>Every accepted record, including sources whose terms are undeclared (<code>terms_status = missing_declaration</code>)</td><td>Complete coverage; check the flagged sources before redistribution</td></tr>
 </tbody></table></div>
-<p>Keep original attribution, per-entry URLs, source snapshots and modification notices. Wiktionary-derived material and Arca adaptations to it retain ShareAlike terms. The archive includes source reviews, bibliography and licensing notices; the project’s MIT code license does not replace data licenses. Source scans and recording files are excluded.</p>
-<h2>Interpreting the evidence</h2>
-<p>Supplied or upstream-converted readings are distinguished from Arca profiles, resegmented spelling and unresolved written evidence. These flags do not independently certify IPA. Literal source senses remain visible when no defensible catalog mapping exists. Source-specific cognacy is separate from colexification.</p>
-<p>The concept catalog and WordNet sidecar include reviewed exact, broader, narrower and related links, alongside explicitly distinguished inherited associations and retrieval candidates. These links do not rewrite lexical meanings, and candidate scores are not calibrated confidence estimates.</p>
-<h2>Reproduction and citation</h2>
-<p>Data revision: <a href="https://github.com/tresoldi/arcaverborum/tree/2ca6d8de2b4bc3503d3d6e1ba607e746baf009fb"><code>2ca6d8de2b4bc3503d3d6e1ba607e746baf009fb</code></a>. Two builds produce identical bytes; all 23 archive members are hash-verified. The manifest lists input and file hashes. The CSVs are self-contained lexical tables; source reacquisition uses the repository’s pinned recipes.</p>
-<p>Archive SHA256: <code>92b0d6e54c11e6f0c3cde6b04b8d3e2d6ea73291e3b385a37730cb90a0c96a35</code>.</p>
-<p>Cite <em>Arca Verborum, Reviewed sources, 2026-11-02</em>, the archive SHA256, and the individual original sources used in your analysis. No new DOI is asserted.</p>
-<h2>Other collections</h2>
-<p>The complete explorer contains additional accepted evidence. Its full bulk candidate remains private pending exact source-term checks and further review of restrictive or unaudited terms. You can explore provenance and export research selections in the <a href="./">research explorer</a>; consult the terms of your selected sources before reuse.</p>
-<p><a href="docs/releases/README.md">Release documentation and archived candidate manifests</a> · <a href="core.html">Historical Core explorer</a></p>
+<p>Arca’s own identifiers, catalogs, concept/WordNet links and scores are CC BY 4.0. Adaptations of ShareAlike records keep their source’s terms. The code is MIT. Keep original attribution, citations and per-entry URLs.</p>
+<h2>Rebuilding a release</h2>
+<p>Each release also ships its <strong>accepted-inputs snapshot</strong>: unpack it at the root of the repository at the release’s commit and run <code>python build.py update --all</code> and <code>python build.py aggregate</code> to re-derive the data with no other input. Native tables are in <code>data/</code>, a CLDF Wordlist export of the same rows in <code>cldf/</code>.</p>
+<h2>Citing</h2>
+<p>Cite the release identifier (and its DOI once minted) together with the original sources of the records you use; each archive includes <code>CITATION.cff</code> and <code>data/sources.bib</code>.</p>
 </main>
 <footer>Original linguistic evidence, explicit uncertainty and reproducible research selections. <a href="./">Return to the explorer</a>.</footer>
 </div>

@@ -26,8 +26,8 @@ class GlottologEntry:
 def load_glottolog(source: str | Path | None = None) -> dict[str, GlottologEntry]:
     """Load Glottolog data into a lookup dict.
 
-    Resolution order: explicit `source` arg → `raw/glottolog/languages.csv`
-    cache → URL download. Keys are both raw glottocodes (e.g. "abaz1241")
+    Resolution order: explicit `source` arg (path or explicit URL) →
+    `raw/glottolog/languages.csv` cache; otherwise FileNotFoundError. Keys are both raw glottocodes (e.g. "abaz1241")
     and "iso:{code}" (e.g. "iso:abq").
 
     Dialect-level entries are included: they use their own coordinates/name
@@ -38,9 +38,14 @@ def load_glottolog(source: str | Path | None = None) -> dict[str, GlottologEntry
         data = Path(source).read_text(encoding="utf-8")
     elif RAW_CACHE.exists():
         data = RAW_CACHE.read_text(encoding="utf-8")
+    elif source and str(source).startswith("http"):
+        data = urllib.request.urlopen(str(source), timeout=30).read().decode("utf-8")
     else:
-        url = str(source) if source and str(source).startswith("http") else GLOTTOLOG_CSV_URL
-        data = urllib.request.urlopen(url, timeout=30).read().decode("utf-8")
+        # Fail closed: an implicit download of Glottolog `master` would make
+        # builds depend on an unpinned, moving upstream.
+        raise FileNotFoundError(
+            f"Glottolog table missing at {RAW_CACHE}; run `build.py fetch --source glottolog` "
+            "or unpack the accepted-inputs snapshot")
 
     reader = csv.DictReader(io.StringIO(data))
     rows = list(reader)

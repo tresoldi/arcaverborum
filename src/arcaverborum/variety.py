@@ -843,8 +843,18 @@ def update_many(
     Returns a stats dict with built/skipped/failed counts.
     """
     from arcaverborum import tracking
+    from arcaverborum.aggregate import is_dormant
     from arcaverborum.catalog import build_catalog, load_avid_registry
     from arcaverborum.glottolog import load_glottolog
+
+    dormant = []
+    for av_id in av_ids:
+        cfg_path = varieties_root / av_id / "config.yaml"
+        if cfg_path.exists() and is_dormant(yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}):
+            dormant.append(av_id)
+    if dormant:
+        logger.info("Skipping %d dormant varieties: %s", len(dormant), ", ".join(dormant))
+        av_ids = [a for a in av_ids if a not in set(dormant)]
 
     glottolog = load_glottolog()
     registry = load_avid_registry()
@@ -866,20 +876,10 @@ def update_many(
     db: IntakeDB | None = None
     if intake_db is not None and existing_paths:
         db = open_intake_db(intake_db, existing_paths)
-        wanted: set[tuple[str, str]] = set()
-        for av_id in av_ids:
-            vd = VarietyDir(av_id=av_id, root=varieties_root / av_id)
-            if not vd.exists():
-                continue
-            try:
-                cfg = load_config(vd)
-            except Exception:
-                continue
-            gc = source_code(cfg, catalog.get(av_id, Variety(av_id)))
-            for input_code in {gc.lower(), *((cfg.get("sources") or {}).get("source_glottocodes", []))}:
-                wanted.add((input_code.strip().lower(), (cfg.get("sources") or {}).get("transcription", "")))
-            wanted.add((gc.lower(), FALLBACK_SOURCE))  # see _slice_component
-            wanted.update(supplemental_keys(vd.custom_dir))
+        # The same key set defines the accepted-inputs snapshot (see snapshot.py).
+        from arcaverborum.snapshot import input_keys
+
+        wanted = input_keys(av_ids, varieties_root, catalog)
         # Few varieties: one indexed query per slice. Many: one sequential
         # scan is cheaper. Both give the same digest for every wanted key.
         slice_hashes = tracking.compute_slice_hashes_from_db(

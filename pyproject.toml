@@ -14,6 +14,9 @@ authors = [
 ]
 
 dependencies = [
+    # merkmal is built from source (not on PyPI); pinned to an exact commit so
+    # phonological normalization cannot drift between builds.
+    "merkmal @ git+https://github.com/tresoldi/merkmal.git@7bb6e3e922978f78d20ee217badcde4d0d22087f",
     "pandas>=2.0.0",
     "pyyaml>=6.0",
     "requests>=2.31.0",

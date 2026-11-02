@@ -72,6 +72,48 @@ def _bibtex_key(entry: str) -> str:
     return entry[open_brace + 1:comma].strip()
 
 
+def is_dormant(config: dict) -> bool:
+    """A registered identity deliberately not built (no source data in the catalog)."""
+    return bool(config.get("dormant"))
+
+
+def check_build_complete(varieties_root: Path) -> list[str]:
+    """Problems that make an aggregate untrustworthy; empty when complete.
+
+    Every non-dormant enrolled variety must have generated output whose
+    manifest matches its current config, custom files and build recipe.
+    Intake-slice freshness is enforced by `update`, which fails on any
+    failed build. Dormant varieties must not carry generated output.
+    """
+    from arcaverborum import tracking
+
+    recipe = tracking.recipe_hash()
+    problems: list[str] = []
+    for child in sorted(varieties_root.iterdir() if varieties_root.exists() else []):
+        cfg_path = child / "config.yaml"
+        if not child.is_dir() or not cfg_path.exists():
+            continue
+        with cfg_path.open(encoding="utf-8") as f:
+            cfg = yaml.safe_load(f) or {}
+        gen = child / "generated"
+        if is_dormant(cfg):
+            if (gen / "forms.csv").exists():
+                problems.append(f"{child.name}: dormant but has generated output")
+            continue
+        manifest = tracking.load_manifest(gen)
+        if not (gen / "forms.csv").exists() or not manifest:
+            problems.append(f"{child.name}: not built")
+            continue
+        comps = manifest.get("components", {})
+        if comps.get("config") != tracking.config_component(cfg):
+            problems.append(f"{child.name}: config changed since build")
+        elif comps.get("custom") != tracking.custom_component(child / "custom"):
+            problems.append(f"{child.name}: custom files changed since build")
+        elif comps.get("recipe") != recipe:
+            problems.append(f"{child.name}: build recipe changed since build")
+    return problems
+
+
 def aggregate_all(
     varieties_root: Path,
     intake_dir: Path,

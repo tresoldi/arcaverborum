@@ -181,7 +181,7 @@ def cmd_update(args: argparse.Namespace) -> int:
     logger.info("Updating %d varieties%s", len(av_ids), " (--force)" if args.force else "")
 
     combined = _combined_intake()
-    update_many(
+    stats = update_many(
         av_ids=av_ids,
         varieties_root=VARIETIES_DIR,
         intake_forms_paths=combined["forms"],
@@ -190,6 +190,9 @@ def cmd_update(args: argparse.Namespace) -> int:
         force=args.force,
         intake_db=None if args.csv else Path(args.intake_db),
     )
+    if stats.get("failed"):
+        logger.error("%d varieties failed to build", stats["failed"])
+        return 1
     return 0
 
 
@@ -204,7 +207,8 @@ def cmd_intake_db(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_release(args: argparse.Namespace) -> int:
+def cmd_release_core(args: argparse.Namespace) -> int:
+    """Historical Arca Verborum Core v0.1.0 builder (superseded by `release`)."""
     from arcaverborum.release import build_release
 
     agg = OUTPUT_DIR / "aggregate"
@@ -220,6 +224,43 @@ def cmd_release(args: argparse.Namespace) -> int:
     logger.info("  %d forms · %d languages · %d concepts · %d cognate sets",
                 stats["forms"], stats["languages"], stats["parameters"], stats["cognatesets"])
     logger.info("  sources: %s", ", ".join(stats["datasets"]))
+    return 0
+
+
+def _git_commit() -> str:
+    import subprocess
+
+    result = subprocess.run(["git", "-C", str(PROJECT_ROOT), "rev-parse", "HEAD"], capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
+def cmd_snapshot(args: argparse.Namespace) -> int:
+    from arcaverborum.snapshot import export, pack
+
+    out = Path(args.output)
+    manifest = export(PROJECT_ROOT, out, git_commit=_git_commit())
+    logger.info("Snapshot: %d varieties, %d input keys, %d files → %s",
+                manifest["varieties"], manifest["input_keys"], len(manifest["files"]), out)
+    if args.archive:
+        digest = pack(out, Path(args.archive))
+        logger.info("Archive %s sha256 %s", args.archive, digest)
+    return 0
+
+
+def cmd_release(args: argparse.Namespace) -> int:
+    """Schema-A release: three licence tiers under one release identifier."""
+    from arcaverborum.aggregate import check_build_complete
+    from arcaverborum.release_a import build_release_a
+
+    problems = check_build_complete(VARIETIES_DIR)
+    if problems:
+        logger.error("Refusing to release an incomplete build (%d problems, e.g. %s)", len(problems), problems[0])
+        return 1
+    results = build_release_a(PROJECT_ROOT, args.release_id, tiers=args.tier or None, git_commit=_git_commit(),
+                              snapshot_sha256=args.snapshot_sha256 or "")
+    for tier, meta in results.items():
+        logger.info("%s: %d records, %d constructions, %d sources, excluded %s",
+                    tier, meta["records"], meta["constructions"], meta["sources"], meta["excluded_sources"] or "none")
     return 0
 
 
@@ -251,7 +292,16 @@ def cmd_packet(args: argparse.Namespace) -> int:
 
 
 def cmd_aggregate(args: argparse.Namespace) -> int:
-    from arcaverborum.aggregate import aggregate_all
+    from arcaverborum.aggregate import aggregate_all, check_build_complete
+
+    problems = check_build_complete(VARIETIES_DIR)
+    if problems:
+        for problem in problems[:50]:
+            logger.error("Incomplete build: %s", problem)
+        logger.error("%d varieties are not built from current inputs", len(problems))
+        if not args.allow_incomplete:
+            logger.error("Run `build.py update --all` first (or pass --allow-incomplete for local work).")
+            return 1
 
     extra = []
     wikt = INTAKE_DIR / "wiktionary"
@@ -462,11 +512,25 @@ def main(argv: list[str] | None = None) -> int:
     p_pkt.set_defaults(fn=cmd_packet)
 
     p_agg = sub.add_parser("aggregate", help="Union per-variety output into output/aggregate/")
+    p_agg.add_argument("--allow-incomplete", action="store_true",
+                       help="Aggregate even when varieties are unbuilt or stale (local work only)")
     p_agg.set_defaults(fn=cmd_aggregate)
 
-    p_rel = sub.add_parser("release", help="Build the versioned Arca Verborum Core dataset release")
-    p_rel.add_argument("--version", default="0.1.0", help="Release version (semver), default 0.1.0")
+    p_rel = sub.add_parser("release", help="Build a schema-letter release (e.g. A-2026-11-10) in licence tiers")
+    p_rel.add_argument("release_id", help="Release identifier, e.g. A-2026-11-10 or A-2026-11-10.2")
+    p_rel.add_argument("--tier", action="append", choices=["full", "redistributable", "by"],
+                       help="Build only this tier (repeatable); default all")
+    p_rel.add_argument("--snapshot-sha256", default="", help="sha256 of the accepted-inputs snapshot archive")
     p_rel.set_defaults(fn=cmd_release)
+
+    p_relc = sub.add_parser("release-core", help="Historical Core v0.1.0 release (superseded)")
+    p_relc.add_argument("--version", default="0.1.0", help="Release version (semver), default 0.1.0")
+    p_relc.set_defaults(fn=cmd_release_core)
+
+    p_snap = sub.add_parser("snapshot", help="Export the accepted-inputs snapshot (everything the build reads)")
+    p_snap.add_argument("output", help="Directory to create")
+    p_snap.add_argument("--archive", help="Also write a deterministic .tar.gz here")
+    p_snap.set_defaults(fn=cmd_snapshot)
 
     p_rep = sub.add_parser("report", help="Rank varieties by curation priority into output/report/")
     p_rep.set_defaults(fn=cmd_report)

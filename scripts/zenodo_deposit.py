@@ -1,196 +1,185 @@
 #!/usr/bin/env python3
-"""Prepare / upload the Arca Verborum Core release to Zenodo as a NEW VERSION
-of the existing concept DOI.
+"""Prepare (and optionally upload) a schema-letter Arca Verborum release to Zenodo.
+
+The first schema-A deposit mints a NEW concept DOI. Later releases become new
+versions of it once its record id is stored in
+``src/arcaverborum/data/zenodo.json`` (``concept_record_id``). The pre-2026-11
+record ``10.5281/zenodo.17294927`` is linked as a related work, not continued.
 
 Safe by design:
-* With no token (or --dry-run), it only builds and writes the Zenodo metadata
-  JSON next to the release and prints the manual-upload steps. No network.
-* With a token, it creates a new-version DRAFT and uploads the zip, but does
-  NOT publish unless you pass --publish. Review the draft in the Zenodo UI first.
-* --sandbox targets sandbox.zenodo.org (recommended for a first dry run).
 
-Token: pass --token, or set ZENODO_TOKEN (ZENODO_SANDBOX_TOKEN for --sandbox).
+* Without a token, or with ``--dry-run``: writes the deposit metadata JSON next
+  to the release and prints the files to upload. No network.
+* With a token: creates a DRAFT and uploads the files. It publishes only with
+  ``--publish`` (irreversible). ``--sandbox`` targets sandbox.zenodo.org.
 
-Usage:
-  python scripts/zenodo_deposit.py --dry-run            # write metadata only
-  ZENODO_SANDBOX_TOKEN=... python scripts/zenodo_deposit.py --sandbox
-  ZENODO_TOKEN=... python scripts/zenodo_deposit.py            # real, draft only
-  ZENODO_TOKEN=... python scripts/zenodo_deposit.py --publish  # real + publish
+Token: ``--token``, or ``ZENODO_TOKEN`` (``ZENODO_SANDBOX_TOKEN`` for --sandbox).
+
+Usage::
+
+    python scripts/zenodo_deposit.py A-2026-11-10 --dry-run
+    ZENODO_SANDBOX_TOKEN=... python scripts/zenodo_deposit.py A-2026-11-10 --sandbox
+    ZENODO_TOKEN=... python scripts/zenodo_deposit.py A-2026-11-10 --publish
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-CONCEPT_DOI = "10.5281/zenodo.17294927"
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from arcaverborum.release_a import ORG_URL, SITE_URL, parse_release_id  # noqa: E402
+
+STATE = PROJECT_ROOT / "src/arcaverborum/data/zenodo.json"
+PREVIOUS_RECORD_DOI = "10.5281/zenodo.17294927"
 LEXIBANK_DOI = "10.1038/s41597-022-01432-0"
+MAINTAINER = {"name": "Tresoldi, Tiago", "orcid": "0000-0002-2863-1467",
+              "affiliation": "Department of Linguistics and Philology, Uppsala University"}
+# Zenodo needs one record-level licence id. All sources require attribution; NC/SA
+# and undeclared terms are per row. "other-at" (Other, Attribution) is the least
+# misleading single choice; the description and LICENSES.md are authoritative.
+RECORD_LICENSE = "other-at"
 
 
-def _load_citation_authors(cff_path: Path) -> list[dict]:
-    """Best-effort parse of CITATION.cff authors (uses yaml if available)."""
-    try:
-        import yaml
-        cff = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
-    except Exception:
-        return [{"name": "Tresoldi, Tiago",
-                 "orcid": "https://orcid.org/0000-0002-2863-1467",
-                 "affiliation": "Uppsala University"}]
-    out = []
-    for a in cff.get("authors", []):
-        entry = {"name": f"{a.get('family-names', '')}, {a.get('given-names', '')}".strip(", ")}
-        if a.get("orcid"):
-            entry["orcid"] = a["orcid"].replace("https://orcid.org/", "")
-        if a.get("affiliation"):
-            entry["affiliation"] = a["affiliation"]
-        out.append(entry)
-    return out or [{"name": "Tresoldi, Tiago"}]
+def editors(path: Path = PROJECT_ROOT / "editors.csv") -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = [r for r in csv.DictReader(handle) if r.get("name")]
+    return [dict(name=r["name"], type="Editor", **({"orcid": r["orcid"]} if r.get("orcid") else {}))
+            for r in rows if r.get("github_login") != "tresoldi"]
 
 
-def build_metadata(release_dir: Path) -> dict:
-    manifest = json.loads((release_dir / "MANIFEST.json").read_text(encoding="utf-8"))
-    authors = _load_citation_authors(PROJECT_ROOT / "CITATION.cff")
-    c = manifest["counts"]
+def release_files(release_dir: Path, release_id: str) -> list[Path]:
+    files = sorted(release_dir.glob(f"arcaverborum-{release_id}-*.tar.gz"))
+    files += [p for p in (release_dir / "SHA256SUMS",) if p.exists()]
+    if not files:
+        raise SystemExit(f"No release archives in {release_dir}")
+    return files
 
-    src_rows = "".join(
-        f"<li>{s['dataset']} — {s['forms']:,} forms — {s['license']}</li>"
-        for s in manifest["sources"]
-    )
+
+def build_metadata(release_dir: Path, release_id: str) -> dict:
+    parse_release_id(release_id)
+    tiers = {}
+    for tier in ("full", "redistributable", "by"):
+        manifest = release_dir / f"arcaverborum-{release_id}-{tier}" / "MANIFEST.json"
+        if manifest.exists():
+            tiers[tier] = json.loads(manifest.read_text(encoding="utf-8"))
+    if "full" not in tiers:
+        raise SystemExit("The full tier manifest is required")
+    full = tiers["full"]
+    tier_items = "".join(
+        f"<li><code>{t}</code>: {m['records']:,} records, {m['constructions']:,} constructions, "
+        f"{m['sources']} sources. {m['tier_description']}</li>" for t, m in tiers.items())
     description = (
-        "<p><strong>Arca Verborum Core</strong> is a basic-vocabulary lexical dataset for "
-        "computational historical linguistics. For each language variety it provides one "
-        "accepted construction from a single curated source, with per-form provenance and "
-        "quality scoring, across 13 curated CORE families (one source per family).</p>"
-        f"<p>This version contains <strong>{c['forms']:,} forms</strong> across "
-        f"<strong>{c['languages']} varieties</strong> and <strong>{c['parameters']} concepts</strong>, "
-        f"with {c['cognate_rows']:,} cognate-coded forms in {c['cognatesets']:,} cognate sets. "
-        "A frozen basic-vocabulary core is marked with the <code>is_core_concept</code> flag. "
-        "The dataset is a CLDF-compatible Wordlist that is also plain CSV.</p>"
-        "<p><strong>Licensing (mixed, per source).</strong> Each source retains its own license, "
-        "recorded per row in the <code>License</code> column and summarised below. Attribution is "
-        "required. Most sources are CC-BY-4.0; <em>grollemundbantu</em> (Bantu) is "
-        "<strong>CC-BY-NC-4.0</strong>, so commercial reuse must exclude those rows (filter "
-        "<code>License</code>). See README.md in the archive for full attribution and citations.</p>"
-        f"<ul>{src_rows}</ul>"
-        f"<p>Built with merkmal {manifest['merkmal_version']}; per-source repository versions are "
-        "recorded in MANIFEST.json.</p>"
+        "<p><strong>Arca Verborum</strong> is a per-variety lexical database for computational historical "
+        "linguistics: for each language variety it keeps one reviewed construction from the best available "
+        "lexical evidence, with full provenance, its own frozen variety and concept identifiers, "
+        "Concepticon/Glottolog/WordNet mappings, and a CLDF export. It is built on top of Lexibank, GLED, "
+        "Wiktionary and original sources, whose contribution is foundational.</p>"
+        f"<p>Release <strong>{release_id}</strong> (schema letter {release_id[0]}) has three licence tiers:</p>"
+        f"<ul>{tier_items}</ul>"
+        "<p><strong>Licensing is per source and per row.</strong> Each record keeps its source's terms in the "
+        "<code>License</code> and <code>terms_status</code> columns; see LICENSES.md in each archive. Arca's own "
+        "identifiers, catalogs, links and scores are CC BY 4.0; adaptations of ShareAlike records keep their "
+        "source's terms. Rows marked <code>missing_declaration</code> (full tier only) come from sources whose "
+        "redistribution terms are undeclared; they are included in good faith pending clarification with the "
+        "rights holders. The record-level licence below is a placeholder required by Zenodo.</p>"
+        "<p>The accepted-inputs snapshot rebuilds the release from the repository at the recorded commit "
+        f"({full.get('git_commit') or 'see MANIFEST.json'}). Explorer: {SITE_URL}. Repository: {ORG_URL}.</p>"
+        "<p>The baseline was built by the maintainer with extensive AI assistance; every change is owned by its "
+        "human author and model reviews are not counted as expert review.</p>"
     )
-
-    related = [{"identifier": LEXIBANK_DOI, "relation": "references", "scheme": "doi"}]
-    for s in manifest["sources"]:
-        if s.get("url"):
-            related.append({"identifier": s["url"], "relation": "isDerivedFrom", "scheme": "url"})
-
-    return {
-        "metadata": {
-            "title": "Arca Verborum Core",
-            "upload_type": "dataset",
-            "description": description,
-            "creators": authors,
-            "version": manifest["version"],
-            # Mixed licensing: Zenodo record-level set to Other (Open); the authoritative
-            # per-source terms live in the License column + README. REVIEW in the UI.
-            "license": "other-open",
-            "access_right": "open",
-            "keywords": ["computational historical linguistics", "lexical database",
-                         "wordlist", "cognates", "CLDF", "basic vocabulary", "Lexibank"],
-            "related_identifiers": related,
-            "notes": "Contains one CC-BY-NC-4.0 source (grollemundbantu); the aggregate is "
-                     "therefore not uniformly CC-BY. See per-row License column and README.md.",
-        }
-    }
+    related = [
+        {"identifier": ORG_URL, "relation": "isSupplementedBy", "scheme": "url"},
+        {"identifier": LEXIBANK_DOI, "relation": "references", "scheme": "doi"},
+        {"identifier": PREVIOUS_RECORD_DOI, "relation": "continues", "scheme": "doi"},
+    ]
+    return {"metadata": {
+        "title": f"Arca Verborum {release_id}",
+        "upload_type": "dataset",
+        "publication_date": parse_release_id(release_id)["date"],
+        "description": description,
+        "creators": [MAINTAINER],
+        "contributors": editors(),
+        "version": release_id,
+        "license": RECORD_LICENSE,
+        "access_right": "open",
+        "keywords": ["computational historical linguistics", "comparative linguistics", "lexical database",
+                     "wordlist", "cognates", "CLDF", "Concepticon", "WordNet", "colexification"],
+        "related_identifiers": related,
+        "notes": "Mixed per-row terms (CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, GPL-3.0, public domain, and "
+                 "undeclared in the full tier). See LICENSES.md.",
+    }}
 
 
-def _api(base: str, path: str, token: str, method: str = "GET", **kw):
+def _api(base, path, token, method="GET", **kw):
     import requests
-    url = f"{base}/api{path}"
-    params = kw.pop("params", {})
-    params["access_token"] = token
-    r = requests.request(method, url, params=params, timeout=60, **kw)
+
+    params = kw.pop("params", {}) | {"access_token": token}
+    r = requests.request(method, f"{base}/api{path}", params=params, timeout=120, **kw)
     if r.status_code >= 400:
         raise SystemExit(f"Zenodo API {method} {path} failed [{r.status_code}]: {r.text[:500]}")
     return r.json() if r.text else {}
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--release-dir",
-                    default=str(PROJECT_ROOT / "output" / "release" / "arca-verborum-core-0.1.0"))
-    ap.add_argument("--zip", default=None, help="Zip to upload (default: <release-dir>.zip)")
-    ap.add_argument("--concept-doi", default=CONCEPT_DOI)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("release_id")
+    ap.add_argument("--release-dir", default=None, help="Default: output/release/<release_id>")
     ap.add_argument("--sandbox", action="store_true")
-    ap.add_argument("--publish", action="store_true", help="Publish the draft (irreversible!)")
-    ap.add_argument("--dry-run", action="store_true", help="Write metadata JSON only; no network")
+    ap.add_argument("--publish", action="store_true", help="Publish the draft (irreversible)")
+    ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--token", default=None)
     args = ap.parse_args(argv)
 
-    release_dir = Path(args.release_dir)
-    # Note: release_dir name contains dots (e.g. 0.1.0), so with_suffix would mangle it.
-    zip_path = Path(args.zip) if args.zip else release_dir.parent / (release_dir.name + ".zip")
-    metadata = build_metadata(release_dir)
-
-    meta_path = release_dir.parent / f"zenodo-deposit-{metadata['metadata']['version']}.json"
-    meta_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8")
+    release_dir = Path(args.release_dir or PROJECT_ROOT / "output/release" / args.release_id)
+    metadata = build_metadata(release_dir, args.release_id)
+    files = release_files(release_dir, args.release_id)
+    meta_path = release_dir / f"zenodo-deposit-{args.release_id}.json"
+    meta_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote deposit metadata -> {meta_path}")
+    for f in files:
+        print(f"  upload: {f.name} ({f.stat().st_size / 1e6:.1f} MB)")
 
-    base = "https://sandbox.zenodo.org" if args.sandbox else "https://zenodo.org"
-    token = args.token or os.environ.get(
-        "ZENODO_SANDBOX_TOKEN" if args.sandbox else "ZENODO_TOKEN")
-
+    token = args.token or os.environ.get("ZENODO_SANDBOX_TOKEN" if args.sandbox else "ZENODO_TOKEN")
     if args.dry_run or not token:
-        print("\nNo upload performed (dry-run or no token).")
-        print("Manual route: create a new version of "
-              f"{args.concept_doi} in the Zenodo UI, upload\n  {zip_path}\n"
-              f"and apply the metadata from {meta_path}.")
-        print("Automated route: set ZENODO_TOKEN (or ZENODO_SANDBOX_TOKEN with --sandbox) "
-              "and re-run; add --publish only when the draft looks right.")
+        print("Dry run: no network. Upload the files above with this metadata, or pass a token.")
         return 0
 
-    if not zip_path.exists():
-        raise SystemExit(f"Zip not found: {zip_path}")
-
-    concept_recid = args.concept_doi.split("zenodo.")[-1]
-    print(f"Resolving concept {args.concept_doi} on {base} …")
-    versions = _api(base, "/deposit/depositions", token,
-                    params={"q": f"conceptrecid:{concept_recid}", "size": 100, "all_versions": 1})
-    if not versions:
-        raise SystemExit(f"No owned depositions found for conceptrecid {concept_recid}. "
-                         "Check the token owns this record, or deposit as a new record instead.")
-    latest = sorted(versions, key=lambda d: d.get("created", ""))[-1]
-    print(f"Latest owned version: id={latest['id']} state={latest.get('state')}")
-
-    draft = _api(base, f"/deposit/depositions/{latest['id']}/actions/newversion", token, method="POST")
-    draft = _api(base, f"/deposit/depositions/{draft['links']['latest_draft'].split('/')[-1]}", token)
-    dep_id = draft["id"]
-    print(f"New-version draft: id={dep_id}")
-
-    for f in draft.get("files", []):
-        _api(base, f"/deposit/depositions/{dep_id}/files/{f['id']}", token, method="DELETE")
-    print("Cleared copied files.")
-
-    import requests
-    bucket = draft["links"]["bucket"]
-    with zip_path.open("rb") as fh:
-        r = requests.put(f"{bucket}/{zip_path.name}", data=fh,
-                         params={"access_token": token}, timeout=1800)
-    if r.status_code >= 400:
-        raise SystemExit(f"Upload failed [{r.status_code}]: {r.text[:500]}")
-    print(f"Uploaded {zip_path.name}")
-
-    _api(base, f"/deposit/depositions/{dep_id}", token, method="PUT", json=metadata)
-    print("Metadata applied.")
-
-    if args.publish:
-        rec = _api(base, f"/deposit/depositions/{dep_id}/actions/publish", token, method="POST")
-        print(f"PUBLISHED: {rec['links'].get('record_html', rec['links'])}  DOI: {rec.get('doi')}")
+    base = "https://sandbox.zenodo.org" if args.sandbox else "https://zenodo.org"
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    concept = state.get("sandbox_concept_record_id" if args.sandbox else "concept_record_id")
+    if concept:
+        latest = _api(base, f"/records/{concept}", token)
+        draft = _api(base, f"/deposit/depositions/{latest['id']}/actions/newversion", token, "POST")
+        draft = _api(base, draft["links"]["latest_draft"].split("/api", 1)[1], token)
+        for old in draft.get("files", []):
+            _api(base, f"/deposit/depositions/{draft['id']}/files/{old['id']}", token, "DELETE")
     else:
-        print(f"\nDRAFT ready (NOT published). Review: {draft['links'].get('html')}")
-        print("Re-run with --publish to publish, or publish from the Zenodo UI.")
+        draft = _api(base, "/deposit/depositions", token, "POST", json={})
+    bucket = draft["links"]["bucket"]
+    import requests
+
+    for f in files:
+        with f.open("rb") as handle:
+            r = requests.put(f"{bucket}/{f.name}", data=handle, params={"access_token": token}, timeout=3600)
+            r.raise_for_status()
+    _api(base, f"/deposit/depositions/{draft['id']}", token, "PUT", json=metadata)
+    print(f"Draft ready: {draft['links']['html']}")
+    if args.publish:
+        published = _api(base, f"/deposit/depositions/{draft['id']}/actions/publish", token, "POST")
+        print(f"Published: {published.get('doi')} (concept {published.get('conceptdoi')})")
+        key = "sandbox_concept_record_id" if args.sandbox else "concept_record_id"
+        state[key] = published.get("conceptrecid")
+        STATE.write_text(json.dumps(state, indent=1) + "\n")
+        print(f"Recorded {key} in {STATE.relative_to(PROJECT_ROOT)}; commit it.")
     return 0
 
 

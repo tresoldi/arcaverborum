@@ -51,13 +51,16 @@ class ConcepticonIndex:
 
 
 def _read_concepticon_text(source: str | Path | None = None) -> str:
-    """Read the Concepticon TSV from an explicit path, the raw cache, or URL."""
+    """Read the Concepticon TSV from an explicit path or URL, or the raw cache; never implicitly download."""
     if source and Path(source).exists():
         return Path(source).read_text(encoding="utf-8")
     if RAW_CACHE.exists():
         return RAW_CACHE.read_text(encoding="utf-8")
-    url = str(source) if source and str(source).startswith("http") else CONCEPTICON_URL
-    return urllib.request.urlopen(url, timeout=30).read().decode("utf-8")
+    if source and str(source).startswith("http"):
+        return urllib.request.urlopen(str(source), timeout=30).read().decode("utf-8")
+    raise FileNotFoundError(
+        f"Concepticon table missing at {RAW_CACHE}; run `build.py fetch --source concepticon` "
+        "or unpack the accepted-inputs snapshot")
 
 
 def _entry_from_row(row: dict) -> ConcepticonEntry:

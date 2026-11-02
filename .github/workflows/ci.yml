@@ -21,12 +21,10 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install merkmal (phonology core; built from source, not on PyPI)
-        run: pip install "merkmal @ git+https://github.com/tresoldi/merkmal.git"
-
-      - name: Install dependencies
+      - name: Install locked dependencies (merkmal pinned to an exact commit)
         run: |
-          pip install -e ".[dev]"
+          pip install -r requirements.lock
+          pip install --no-deps -e .
 
       - name: Lint with ruff
         run: ruff check src/ tests/ scripts/ *.py

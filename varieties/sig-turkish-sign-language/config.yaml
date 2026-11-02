@@ -17,5 +17,6 @@ scoring:
   cognates_score: 0.0
   tier: copper
 pinned: false
+dormant: true  # registered identity with no source rows in the intake catalog; not built
 registered_on: '2026-05-20'
 notes: 'auto: forms=wiktionary (0.01) [fallback p3]'

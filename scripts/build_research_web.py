@@ -16,9 +16,9 @@ import sqlite3
 import sys
 import tempfile
 from collections import Counter, defaultdict
-from datetime import date
 from pathlib import Path
 
+from arcaverborum.buildinfo import build_date
 from arcaverborum.research_evidence import annotate, update_state
 from arcaverborum.wordnet import load_bundle
 
@@ -71,6 +71,9 @@ def construction_metadata(row, entry, rule):
 def build(root=ROOT, output=None):
     output = output or root / 'web/data'
     output.mkdir(parents=True, exist_ok=True)
+    # Hand-maintained licence notices (e.g. GPL terms of rvidinfinitives) ship with the data.
+    for notice in sorted((root / 'web/notices').glob('*.txt')):
+        shutil.copyfile(notice, output / notice.name)
     aggregate = root / 'output/aggregate'
     registry = {r['av_id']: r for r in read(root / 'src/arcaverborum/data/varieties.csv')}
     kinds_path = root / 'src/arcaverborum/data/construction_kinds.csv'
@@ -268,7 +271,7 @@ def build(root=ROOT, output=None):
         row['concept_ids'] = sorted(seen[av])
         row['core_ids'] = sorted(core_seen[av])
         row['supported_ids'] = sorted(supported[av])
-        row['packet_url'] = ('https://github.com/tresoldi/arcaverborum/blob/master/varieties/' + av + '/PACKET.md'
+        row['packet_url'] = ('https://github.com/arcaverborum/arcaverborum/blob/master/varieties/' + av + '/PACKET.md'
                              if (root / 'varieties' / av / 'PACKET.md').exists() else '')
     recordings = []
     for language in languages:
@@ -297,7 +300,7 @@ def build(root=ROOT, output=None):
     bib = aggregate / 'sources.bib'
     if bib.exists():
         (output / 'sources.bib').write_text('\n'.join(line.rstrip() for line in bib.read_text().splitlines()) + '\n')
-    manifest = dict(schema=1, build_date=date.today().isoformat(), counts=dict(forms=sum(counts.values()),
+    manifest = dict(schema=1, build_date=build_date(), counts=dict(forms=sum(counts.values()),
                     varieties=len(languages), concepts=len(concepts)), fields=fields, shards=shards,
                     catalog=dict(url='data/catalog.json.gz', **catalog_meta),
                     core_count=len(core), source_files={name: hashlib.file_digest((aggregate / name).open('rb'),
