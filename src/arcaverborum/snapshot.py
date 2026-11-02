@@ -105,7 +105,10 @@ def _filter_csv(src: Path, dst: Path, keep) -> int:
         writer = csv.writer(fout, lineterminator="\n")
         writer.writerow(header)
         index = {name: i for i, name in enumerate(header)}
+        width = len(header)
         for row in reader:
+            if len(row) < width:  # pandas (the build's reader) pads short rows with empty values
+                row = row + [""] * (width - len(row))
             if keep(row, index):
                 writer.writerow(row)
                 n += 1
