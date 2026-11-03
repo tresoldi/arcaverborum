@@ -14,9 +14,21 @@ Zenodo → paper.** This is an immediate task.
 queue, NXT-05, new expansion) start before then. The `A` baseline is data commit
 `2ca6d8de2` (RC4 state) plus the licence-metadata fixes in §6.
 
-## Progress (2026-11-02)
+## Progress (2026-11-03)
 
-Checklist steps 1–5 are done; step 6 (Tiago's review) is next.
+Checklist steps 1–6 are done. Tiago approved the staged trees on 2026-11-03
+(code-of-conduct contact deferred). Step 7, partly done:
+
+- Five **private** repositories created in `arcaverborum` and pushed (single
+  commit each, from `96d2a67c1`): `arcaverborum` (`master`), `.github`, `site`,
+  `live`, `paper` (`main`). First CI and rebuild runs are green.
+- The PR-policy check was exercised on a closed test PR (#1): it fails on the
+  unfilled template and passes with one disclosed value.
+- **Blocked by the Free plan until the repositories are public:** branch
+  protection and Pages (GitHub returns 403 for private repositories). The
+  `site`/`live` deploy workflows are disabled while private, to keep their
+  crons off the 2,000-minute private allowance; enable them at go-public.
+- A test PR from a second account is still pending (no second account yet).
 
 - **Build integrity:** `update` fails on any failed variety, `aggregate` refuses
   stale or unbuilt constructions, three source-less identities are `dormant`,
