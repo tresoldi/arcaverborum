@@ -38,8 +38,23 @@ Checklist steps 1–6 are done. Tiago approved the staged trees on 2026-11-03
   `ỹ`). Fixed in PR #3 (CI installs it, Arca refuses a fallback merkmal);
   upstream issue tresoldi/merkmal#3. The master build then passed and
   published the rolling `live` pre-release (`d798bb74`).
-- Next: go public (repos, then branch protection, Pages, enable the `site`/
-  `live` deploy workflows), DNS, archive the old repo.
+- **Public (2026-11-03):** `arcaverborum`, `.github`, `site`, `live` (`paper`
+  stays private). `master` protection: PR required for everyone (admins
+  included), 0 reviews, checks `test (3.12)`, `test (3.13)`, `policy`,
+  `rebuild`; no force-push or deletion. Pages (Actions) deployed once by hand:
+  https://arcaverborum.github.io/site/ (A-2026-11-03) and
+  https://arcaverborum.github.io/live/ (`d798bb74`, banner).
+- **Waiting on DNS:** `arcaverborum.org` is still claimed by the old repo's
+  Pages, so it cannot be set on `site` yet; the `live` domain is unset so
+  the github.io URL can be checked. The deploy schedules stay disabled until
+  the domains resolve, because their "already deployed?" check reads
+  `/RELEASE` and `/REVISION` from the custom domains and would otherwise
+  redeploy on every run.
+- **DNS switch, in order:** remove the custom domain from `tresoldi/arcaverborum`
+  Pages; set `arcaverborum.org` on `arcaverborum/site` and
+  `live.arcaverborum.org` on `arcaverborum/live`; DNS: apex A/AAAA to GitHub
+  Pages, `live` CNAME to `arcaverborum.github.io`; enforce HTTPS; re-enable
+  both deploy workflows. Then archive the old repo.
 
 - **Build integrity:** `update` fails on any failed variety, `aggregate` refuses
   stale or unbuilt constructions, three source-less identities are `dormant`,
