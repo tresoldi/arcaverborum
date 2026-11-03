@@ -255,10 +255,10 @@ RC4 accepted records by declared licence (226 sources):
   URLs. The declaration **states that the dump date was not recorded**; no
   snapshot date is invented.
 - **`luangthongkumkaren`:** the ND in the CLDF metadata is an error. The
-  author states CC BY-SA (e-mail, 2026-11-02); the JSEALS publication notice
-  reads "Creative Commons Attribution Licence". Recorded as **CC BY-SA 4.0**
-  (the more restrictive reading) in a source-terms override bound to both
-  statements.
+  author first wrote CC BY-SA (e-mail, 2026-11-02); the JSEALS publication
+  notice reads "Creative Commons Attribution Licence", and the author
+  confirmed CC BY on 2026-11-03. Recorded as **CC BY 4.0** in a source-terms
+  override bound to the statements.
 - **`kogansemitic`, `williamsonbenuecongo` (23,261 records):** kept on both
   sites, in `-full` and in the snapshot, flagged `missing_declaration`. This
   is an accepted risk, decided knowingly. The letters to the rights holders

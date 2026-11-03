@@ -18,10 +18,10 @@
     "expected_metadata_sha256": "cd037ae3ab20b96e20c2cd617ede80f10d34e39e32bdf365d5aa19a45f28a39f",
     "expected_accepted_records": 1473,
     "accepted_binding_sha256": "6c24060efe6d68c6475929cd61177cbd8f1f4654e6087e9992bef2a61e5d13c9",
-    "evidence_document": "docs/evidence/source-terms/luangthongkumkaren_2026-11-02.json",
-    "evidence_document_sha256": "e85ad4110bce5a8af670b0c1af634fd9743a60a35d19198276c55747f40c0185",
+    "evidence_document": "docs/evidence/source-terms/luangthongkumkaren_2026-11-03.json",
+    "evidence_document_sha256": "0dfe8b07a5747a11b77ddb7f2951f03ff7e1a1fd5015a72c62e457b553c09042",
     "updates": {
-      "License": "https://creativecommons.org/licenses/by-sa/4.0/"
+      "License": "https://creativecommons.org/licenses/by/4.0/"
     }
   },
   {
