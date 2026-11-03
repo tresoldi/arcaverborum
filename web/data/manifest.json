@@ -79,8 +79,8 @@
     "Afro-Asiatic": {
       "url": "data/56a1230c884e4afe.json.gz",
       "forms": 76326,
-      "bytes": 4596817,
-      "sha256": "64fc3c221539df5e1b6f520edef5f0bf4313c2079621fb190e9be5f97ce6df59"
+      "bytes": 4596805,
+      "sha256": "1cc928eb754b551348f34fba9c75b7932582eee34b5b3c7b0d2c739319b8505b"
     },
     "Aikanã": {
       "url": "data/2e14e15eb671d9f6.json.gz",
@@ -97,8 +97,8 @@
     "Algic": {
       "url": "data/02e1eb6425b05d6d.json.gz",
       "forms": 1930,
-      "bytes": 119821,
-      "sha256": "b12cf2aa1b42ee29d8387810f2d78eaf48a52a2e03c810bebee30fefaccf3f0e"
+      "bytes": 119884,
+      "sha256": "53a939b654006cc489d397d8213c00e30148fc003f783902321fdedbd5a29a34"
     },
     "Alsea-Yaquina": {
       "url": "data/9f13a66ab713920a.json.gz",
@@ -139,8 +139,8 @@
     "Anim": {
       "url": "data/a04619c0c9642442.json.gz",
       "forms": 3629,
-      "bytes": 182305,
-      "sha256": "91eb485629bc4c18522d7ccbee2aeaa4182cdc03a2b634cfe635cb556341e4cd"
+      "bytes": 182283,
+      "sha256": "883e4db193c0f9f81194535af6fbfc86428f8ab8e4eb3f6301fdcef5276ad529"
     },
     "Arafundi": {
       "url": "data/a16e64de4a84c80e.json.gz",
@@ -157,8 +157,8 @@
     "Arawakan": {
       "url": "data/d0539c98a59e681e.json.gz",
       "forms": 16161,
-      "bytes": 873547,
-      "sha256": "8f1a77bd9b5a770709a7bc91e29ba9ff8f7040f984cc3fe9b0849f14a8ec4802"
+      "bytes": 873535,
+      "sha256": "ae70697bb92a5c625966287febb19ef3ce6f107600b2a7e06844dc63be868de4"
     },
     "Arawan": {
       "url": "data/e782f8d0096cebb8.json.gz",
@@ -169,8 +169,8 @@
     "Artificial Language": {
       "url": "data/a0e53d23697cea4f.json.gz",
       "forms": 53005,
-      "bytes": 4272798,
-      "sha256": "e671fe793983d4bcc7e7edfda957d2f6f738769a32c61d6866d31afbc1537afa"
+      "bytes": 4274850,
+      "sha256": "3950bfa220da0e3acdb7b3d1a07720e4955371ffd9a36cad8e489aa92b6f0bcd"
     },
     "Arutani": {
       "url": "data/d90adc691aad885c.json.gz",
@@ -187,26 +187,26 @@
     "Athabaskan-Eyak-Tlingit": {
       "url": "data/674e331f35e6d270.json.gz",
       "forms": 3284,
-      "bytes": 168349,
-      "sha256": "2ac09552df242568042304e948f321a27731c1fb436d89a0570078767e138b22"
+      "bytes": 168322,
+      "sha256": "ceb412acdaf78891b536fd3234ee31e495ee9c4a306c340499ba6748f09b1ec2"
     },
     "Atlantic-Congo": {
       "url": "data/6df55d8bbdbc6584.json.gz",
       "forms": 252402,
-      "bytes": 17978181,
-      "sha256": "049a07a28c915b0e2884a334bcd89e0bea37e81770ab3f51e1f790040009c8f0"
+      "bytes": 17977797,
+      "sha256": "7bd0cd5c37d0bc0a6e8607c56582b5f8c3429da65f13de94f479b89910ecfbed"
     },
     "Austroasiatic": {
       "url": "data/7159eb630d70dc2c.json.gz",
       "forms": 54600,
-      "bytes": 2722775,
-      "sha256": "649efe5c23876e93549e4566063dde1e16be1701d3c2014416a87ddf833ae473"
+      "bytes": 2722740,
+      "sha256": "1b145581ab39048ff136d4604ff3f56090dc984752662573ca5af250bca60a34"
     },
     "Austronesian": {
       "url": "data/a63fe98be125de0e.json.gz",
       "forms": 453077,
-      "bytes": 26053844,
-      "sha256": "7bd3f576e8d3f855fb5d9cc74b00f696f25317bb06e16e075407a05398fb649d"
+      "bytes": 26053248,
+      "sha256": "4d08de5aebe36d66ff7e0a15c309777ca44fe651a7fd7ef66b39b4110629bac1"
     },
     "Aymaran": {
       "url": "data/57b76d00cb3eed50.json.gz",
@@ -289,8 +289,8 @@
     "Bookkeeping": {
       "url": "data/f47f3fc97e87f5fe.json.gz",
       "forms": 4326,
-      "bytes": 194775,
-      "sha256": "ed1390f47233c8d4f32159b4ab9112deb8b98a0fac54bdb87024ea4e9615a9c9"
+      "bytes": 194767,
+      "sha256": "030d664a9df93bf9c6319e194370d0c3a99688230dddaf7240212a86ef3050ca"
     },
     "Boran": {
       "url": "data/5c0db10cbbbc4e92.json.gz",
@@ -307,8 +307,8 @@
     "Bororoan": {
       "url": "data/a6f0ab1ec36b43b1.json.gz",
       "forms": 285,
-      "bytes": 14155,
-      "sha256": "b55838f5cecfeca93e4b92abf367ec6153c0223dbc56809f933f47a9a096490c"
+      "bytes": 14145,
+      "sha256": "e53fafe880d7dd55922ac48c7ea9fc68a20bd97f35a4dc9eeee1063df7e84b0b"
     },
     "Bosavi": {
       "url": "data/f7c78383497de05f.json.gz",
@@ -373,8 +373,8 @@
     "Cariban": {
       "url": "data/59c636efc6390741.json.gz",
       "forms": 6647,
-      "bytes": 385045,
-      "sha256": "a0ed17ef5ff7ed1c82e8907ecba706f78ff928dc8c135bfd04ca93cdbebc511e"
+      "bytes": 385034,
+      "sha256": "18cca8f10a5180387b1a29570456808548093cc2928881952febade58f7a4c84"
     },
     "Cayubaba": {
       "url": "data/ca3914bbfa598886.json.gz",
@@ -391,8 +391,8 @@
     "Central Sudanic": {
       "url": "data/fb04f9b11a7b3af6.json.gz",
       "forms": 2572,
-      "bytes": 123420,
-      "sha256": "4762c8d94e259f0c0bac5e816047c917d5211d2c2cd83da5b9326af736bf30ab"
+      "bytes": 123460,
+      "sha256": "b213b1128b4014bab591abfbc84e862a537f7495554863c19f72311aa9c8f21d"
     },
     "Chapacuran": {
       "url": "data/0ca19682280f0355.json.gz",
@@ -433,8 +433,8 @@
     "Chinookan": {
       "url": "data/1333eb63b98e725a.json.gz",
       "forms": 763,
-      "bytes": 44310,
-      "sha256": "004a21a99dd09a00ded8e9705a5bae1ea2e1031c403a02f7139aa28f0cded79e"
+      "bytes": 44281,
+      "sha256": "8c41f4d697c027b756b8fa041e43dd10d5660f530368875f3657e4eadd935cf1"
     },
     "Chiquitano": {
       "url": "data/8252778c53d4bd7f.json.gz",
@@ -463,8 +463,8 @@
     "Chukotko-Kamchatkan": {
       "url": "data/d591b9d3de7129e6.json.gz",
       "forms": 1867,
-      "bytes": 104519,
-      "sha256": "82004b10be592f0c8c5c7aab7a2fde2fe560937a1eeae81cf77f9fc8ebd5b00f"
+      "bytes": 104511,
+      "sha256": "98849985f1751635afd49e4eea3199188aed51ab7ef1931216ae1e858b434361"
     },
     "Chumashan": {
       "url": "data/ee8cd15f1e8aea24.json.gz",
@@ -481,8 +481,8 @@
     "Cochimi-Yuman": {
       "url": "data/de448eb7d295d359.json.gz",
       "forms": 2096,
-      "bytes": 120703,
-      "sha256": "3002c81f18e7a40b76ba05ba871e40145b89d36ead5d49e3b6ab9de3a98e43f4"
+      "bytes": 120690,
+      "sha256": "ecd5a774cee85964456e5914c4738e9cbc963c4693ab30f309f8f843db3244d2"
     },
     "Cofán": {
       "url": "data/0df5e981ef886e82.json.gz",
@@ -565,8 +565,8 @@
     "Dravidian": {
       "url": "data/ae2f1f1608089f26.json.gz",
       "forms": 7009,
-      "bytes": 399440,
-      "sha256": "f6f224e45b12dd5758fb4e2b37bc358d9ab28fbd7d3084c470297711546b501a"
+      "bytes": 399373,
+      "sha256": "dffcff1541aa6a8d0e953ca762b98a982720512e5254529cd1eef2d22cf42d50"
     },
     "Duna": {
       "url": "data/1836119bb0187e2b.json.gz",
@@ -601,14 +601,14 @@
     "Eastern Daly": {
       "url": "data/98c35fa388227c72.json.gz",
       "forms": 2,
-      "bytes": 365,
-      "sha256": "12cfbf39a069fdce30b017816bea2d3308c070f837237dbc3b20457983e0f8f3"
+      "bytes": 377,
+      "sha256": "aadd0507e872e6fec8b610a5f82f168bd57bc6685ad116640965afec6c172126"
     },
     "Eastern Jebel": {
       "url": "data/c58b3b455a1e723c.json.gz",
       "forms": 233,
-      "bytes": 11321,
-      "sha256": "94fb5b7a571db641c50285cb2032a0d73ef6ff433f0ef6acfacca861a8522c3c"
+      "bytes": 11312,
+      "sha256": "a0bc890cd3093a85b99bd32f3acbabb8ee7580dbce8a15483343b3e1247907b7"
     },
     "Eastern Trans-Fly": {
       "url": "data/4c4276af313098e0.json.gz",
@@ -619,8 +619,8 @@
     "Elamite": {
       "url": "data/09c75b1f1f6f3e9b.json.gz",
       "forms": 790,
-      "bytes": 51339,
-      "sha256": "83a159e87635720f11e1f2b9e82c940c453e9972b0fe71954b483e43bae0bcd4"
+      "bytes": 51327,
+      "sha256": "14f3560e6d54001f331dccbebe41540e2a13800179622a670d3d95fd3cfa1747"
     },
     "Eleman": {
       "url": "data/2459a3c6cf65d995.json.gz",
@@ -637,8 +637,8 @@
     "Eskimo-Aleut": {
       "url": "data/5220bb6124333809.json.gz",
       "forms": 3574,
-      "bytes": 189038,
-      "sha256": "12227e52c630136b775285ba144af713e57b4a270080c04516605a2c2cfc373f"
+      "bytes": 188999,
+      "sha256": "d898344c521dbeb88e3290061ecb0db63af1bba0eedd6a6dcda4985f455887ca"
     },
     "Esselen": {
       "url": "data/ceda0cf8ffe6cd4d.json.gz",
@@ -649,8 +649,8 @@
     "Etruscan": {
       "url": "data/c3f60f39f3f704b5.json.gz",
       "forms": 94,
-      "bytes": 14549,
-      "sha256": "fe39f16740d92ddd4c949dc638aa63075aec845082b4bf52015106a1aa04e02a"
+      "bytes": 14522,
+      "sha256": "f0a6721df15e459a6f623ba5206296a2baf9093621f29f62a5021d52229880d1"
     },
     "Fasu": {
       "url": "data/8e23c302b737a8d6.json.gz",
@@ -685,8 +685,8 @@
     "Garrwan": {
       "url": "data/fa5026ed4a573799.json.gz",
       "forms": 233,
-      "bytes": 11144,
-      "sha256": "a48a1f9bcbd42d1e8389e6e777d8238fdb22ffa41e16eae51273f4c250c2d50a"
+      "bytes": 11137,
+      "sha256": "56cd23e1e7585d3bb314734aaf61c2793cd7adc016cc669ce28948a9bc42ae53"
     },
     "Geelvink Bay": {
       "url": "data/458a73822c88cdf5.json.gz",
@@ -703,14 +703,14 @@
     "Great Andamanese": {
       "url": "data/ea0bb659df8c8eeb.json.gz",
       "forms": 888,
-      "bytes": 46583,
-      "sha256": "118bc9f0f0ec91bf8aabd66025e9e4552f9ce9c8f8d9fca41f9fb5df649de35a"
+      "bytes": 46593,
+      "sha256": "0ad8f0a6d59482b353f1d758971837cca4800e622108254cda22487a90e013fe"
     },
     "Greater Kwerba": {
       "url": "data/65c7cb269ddea083.json.gz",
       "forms": 183,
-      "bytes": 9164,
-      "sha256": "f277e2cad3ec2f8c028d119910a94933f39bdf11f4dc3b1c23d64d1eca543c4c"
+      "bytes": 9140,
+      "sha256": "33a50edf162e588bcd6b3d04309f57de83ad1e07b41c7b54386cee3ef2e0b09b"
     },
     "Guahiboan": {
       "url": "data/1ccd0c17c667f75a.json.gz",
@@ -739,8 +739,8 @@
     "Gunwinyguan": {
       "url": "data/c01c476be9868fae.json.gz",
       "forms": 742,
-      "bytes": 42399,
-      "sha256": "ca217a5217585a8b459118b90903c3b9177258e3dd31ea30a5347b0355b0113d"
+      "bytes": 42405,
+      "sha256": "8d3bcc938e20e6b4a7df7f1f1579a64fb51e2a3c06e5a2f5ebc2e5fa7e18538d"
     },
     "Hadza": {
       "url": "data/4b324105ba573e67.json.gz",
@@ -769,8 +769,8 @@
     "Hattic": {
       "url": "data/493bd6a9e9ba6360.json.gz",
       "forms": 1,
-      "bytes": 485,
-      "sha256": "a8bb9c1e122b27170637efa8963e3a988263242763a71b9b1764d5b7b67bf5c5"
+      "bytes": 497,
+      "sha256": "8bd0105bb652e90bc44aa128345e1012bdbe62a4d73a8e67a255f99c21ba0842"
     },
     "Heibanic": {
       "url": "data/9a407f7fbba06dc0.json.gz",
@@ -787,8 +787,8 @@
     "Hmong-Mien": {
       "url": "data/2b7d413336dd5c00.json.gz",
       "forms": 24298,
-      "bytes": 1239610,
-      "sha256": "06a083055b405c4bbffc57e55dfe4b46630879be42df80e48bbe18d367e5d5ef"
+      "bytes": 1239589,
+      "sha256": "ab07036db539773205c9eb9e7e274360878bbef9d370acfb393fdd325ce36eb2"
     },
     "Hoti": {
       "url": "data/072f4d08d967f393.json.gz",
@@ -823,8 +823,8 @@
     "Hurro-Urartian": {
       "url": "data/424ec1ddf62e19e5.json.gz",
       "forms": 9,
-      "bytes": 1089,
-      "sha256": "172f44f3415f946d899c8a5667aa03c910fa26c6230a17748d703fdd5764a8da"
+      "bytes": 1098,
+      "sha256": "e1ea89e5d2694998327bf12c3736125df032669cb7b3c46f80fa22a439391de5"
     },
     "Ijoid": {
       "url": "data/89c0c75ff285f32e.json.gz",
@@ -835,14 +835,14 @@
     "Indo-European": {
       "url": "data/5fd64bac1a097674.json.gz",
       "forms": 175201,
-      "bytes": 10378092,
-      "sha256": "7f17f5c7fc029f5a33beec38088d6e4b9103ce17ec39270ce4d232537013a990"
+      "bytes": 10378443,
+      "sha256": "979e02cfaac231b89346e90cd3006f6ec5c47e2df6db7232399e23d9700bf935"
     },
     "Iroquoian": {
       "url": "data/30f450c2bd5a00bd.json.gz",
       "forms": 2676,
-      "bytes": 510353,
-      "sha256": "93a0db72c39bd834f77418f0a6b2a12e5a57176ef02a60e1d31466326dcb3864"
+      "bytes": 510356,
+      "sha256": "72138352b88b3bcbd315fdaabbaa136c71cd665061b0cea4f15bc80ae3456307"
     },
     "Irántxe-Münkü": {
       "url": "data/a1c9383e4e0718a7.json.gz",
@@ -865,8 +865,8 @@
     "Japonic": {
       "url": "data/34d8540b129efaa0.json.gz",
       "forms": 16853,
-      "bytes": 995264,
-      "sha256": "e7d7b9bee8c075481c21ae6cf8fdf9e613a4918ff874302a17402437102c8dc8"
+      "bytes": 995255,
+      "sha256": "f369cce10e6f1c306d50379dbb88663e14c8cd12510e4daf6e1de68d55b95574"
     },
     "Jarawa-Onge": {
       "url": "data/0c6ba2e1ab0edd37.json.gz",
@@ -907,14 +907,14 @@
     "Kalapuyan": {
       "url": "data/e187d4252b318752.json.gz",
       "forms": 2,
-      "bytes": 436,
-      "sha256": "7e3d9ba098e0208351bf9bfbccfd1bb08393c2b30cf457bd108e082773bbf7f2"
+      "bytes": 451,
+      "sha256": "f3de0122c048a65c4445a7022cd9de7a71ab560096a82d3a0f83b6c0fcfbf285"
     },
     "Kamakanan": {
       "url": "data/446ca3b0800e4fb2.json.gz",
       "forms": 11,
-      "bytes": 4722,
-      "sha256": "58b8b4d832493ed573ff547f6471643817f73b40e3aa2021e504bc4a91128a29"
+      "bytes": 4718,
+      "sha256": "6a332ed008ac4bc382952aefe1739a968a619b87723468d3e808d07bc027b465"
     },
     "Kamula-Elevala": {
       "url": "data/7ac0a4af741cc945.json.gz",
@@ -1015,8 +1015,8 @@
     "Khoe-Kwadi": {
       "url": "data/e73dc1eb83a1f6f5.json.gz",
       "forms": 682,
-      "bytes": 32878,
-      "sha256": "7bad36576b52f5df2245d8a8dafbd0fed58e34ba88884a4548f56384ec4fcd93"
+      "bytes": 32893,
+      "sha256": "f2e3d9e2d28aa3ef7aca568aae0a115425e3d32b262d0e32e4cff5a321d5c630"
     },
     "Kibiri": {
       "url": "data/2783b3bbbd0c7a2f.json.gz",
@@ -1033,8 +1033,8 @@
     "Kiowa-Tanoan": {
       "url": "data/707feb14164bdfab.json.gz",
       "forms": 815,
-      "bytes": 44730,
-      "sha256": "8e629fd9f8527bd4fefa86c1e2e87be92124c0eb18c970feae929a9d9a460c17"
+      "bytes": 44725,
+      "sha256": "4ec0b7904b0488053d96296e137060297433a9214896d721d7b075c1379250fd"
     },
     "Kiwaian": {
       "url": "data/7f9669052f5e0f8e.json.gz",
@@ -1093,8 +1093,8 @@
     "Kru": {
       "url": "data/d581186c8b9952d7.json.gz",
       "forms": 1961,
-      "bytes": 101473,
-      "sha256": "4732dab8de662f42d192252d2f4a989f7eea848dc93c768fafc9a50e61772f9e"
+      "bytes": 101490,
+      "sha256": "410249c04ecc1cf557bada8e592188f22bdd49ad4154018d8b4ccccdad1e84b8"
     },
     "Kujarge": {
       "url": "data/bc3ec03a08cbfeca.json.gz",
@@ -1219,8 +1219,8 @@
     "Lengua-Mascoy": {
       "url": "data/01703581dd3a6412.json.gz",
       "forms": 4806,
-      "bytes": 232267,
-      "sha256": "e9ca79b4e8c7814b13c907ae025491e3e947db3d389a787533ed281b1048feaf"
+      "bytes": 232255,
+      "sha256": "625c3e9f3ff7c447a802579a4fda445923affbdd5c66a49fd4a77b21c93ad982"
     },
     "Lepki-Murkim-Kembra": {
       "url": "data/4a0e53c672aa6c0f.json.gz",
@@ -1273,8 +1273,8 @@
     "Mande": {
       "url": "data/5e8eca07b836875a.json.gz",
       "forms": 9298,
-      "bytes": 484814,
-      "sha256": "86fd65ed0835a8ea6a0eef7937ceb6994ecd7b70886b878165fe45f1949c592a"
+      "bytes": 484800,
+      "sha256": "09ade6ec3fa6d0a4a11e2be6ead2a17024cdca3a70f169adf381be6e0c1c0fc0"
     },
     "Mangarrayi-Maran": {
       "url": "data/7e110126f866c0c2.json.gz",
@@ -1321,8 +1321,8 @@
     "Mataguayan": {
       "url": "data/2cd6cc3738d2705b.json.gz",
       "forms": 5881,
-      "bytes": 264682,
-      "sha256": "0ab9245ee64c7d5de0d7e182ad75df56ee7dce9949b32c87534d5f3957503a6c"
+      "bytes": 264669,
+      "sha256": "1b8aa86d3fd5bc96fa0e3b85c42cc8521b79363c742bb92a7a2d7e3190e0fa3c"
     },
     "Mawes": {
       "url": "data/642c2351ff318de9.json.gz",
@@ -1333,8 +1333,8 @@
     "Mayan": {
       "url": "data/05feb39e3cc42513.json.gz",
       "forms": 6383,
-      "bytes": 296164,
-      "sha256": "e6c392783fe62b89a678521788a9ea76901c8352fb5d232b652a21dfa2d129cb"
+      "bytes": 296139,
+      "sha256": "464e55b2918c95ddf1cc94f6cb308c06ddc7f8f1d73f84acb0e6a8f7d46c3e40"
     },
     "Maybratic": {
       "url": "data/6183c8ba6c6a3fef.json.gz",
@@ -1345,8 +1345,8 @@
     "Meroitic": {
       "url": "data/295802d03b64e27f.json.gz",
       "forms": 4,
-      "bytes": 750,
-      "sha256": "8efebe6d855671b9b87af037d1a88bbb3c1d9a9a706c52451b47cc3b29d7e121"
+      "bytes": 760,
+      "sha256": "4723f851f0d203ac9c71fb9ffe0d3496ee3dcd50aa6c441b21f8baa407d0214f"
     },
     "Mirndi": {
       "url": "data/3f689a69742f7a86.json.gz",
@@ -1357,14 +1357,14 @@
     "Misumalpan": {
       "url": "data/19b30fd09cdbf151.json.gz",
       "forms": 662,
-      "bytes": 34212,
-      "sha256": "28bfe9af9d5b778b00e33ce65bc300845bf4ce3108d99e61e0adcb2674bd5ff3"
+      "bytes": 34204,
+      "sha256": "18a2d164cd97c71ce2becff4c5eaa7612057fcd48002d57097cdfaa626536880"
     },
     "Miwok-Costanoan": {
       "url": "data/919671ae121e2aa7.json.gz",
       "forms": 2528,
-      "bytes": 142299,
-      "sha256": "31fc89798a9f719b986875e9084cca6870078ec3ee13c273e7ad810df562729b"
+      "bytes": 142263,
+      "sha256": "980e859a65e783c7ed3b419e4ddce537467b7f8fb8f2ccbe98306b6030cd6067"
     },
     "Mixe-Zoque": {
       "url": "data/6e756bf2c7e4bfed.json.gz",
@@ -1375,8 +1375,8 @@
     "Mixed Language": {
       "url": "data/bd8feea9999bfab4.json.gz",
       "forms": 3219,
-      "bytes": 436965,
-      "sha256": "a2fa024e308eeb916a573683eb353d1e3de402da164bb7c409c92fb38a878668"
+      "bytes": 436940,
+      "sha256": "64f94f86d174fd339566e9572fd9e15703b2db3e8bc0fc1f8a7234b907f3a33f"
     },
     "Mochica": {
       "url": "data/26191517cc4c3970.json.gz",
@@ -1417,8 +1417,8 @@
     "Mongolic-Khitan": {
       "url": "data/dc15784b2c45ec59.json.gz",
       "forms": 6985,
-      "bytes": 382720,
-      "sha256": "eb4da4b72c1f3065df7122575001550bf737fd2d1e1f9f97e5ea810d40587f55"
+      "bytes": 382696,
+      "sha256": "dffafaf5fd506675935979a821ca1775b1eabb337f1ce34b1662fd7221826825"
     },
     "Mor (Bomberai Peninsula)": {
       "url": "data/ffc9a3b713e51270.json.gz",
@@ -1459,8 +1459,8 @@
     "Muskogean": {
       "url": "data/c7f3a508f1390cfe.json.gz",
       "forms": 651,
-      "bytes": 38394,
-      "sha256": "9d35cbf04e4afe5f4c41e188f7b47ab50e2c6283165603b7ac74b45fe2c4f602"
+      "bytes": 38381,
+      "sha256": "3e18c734a23c5f6ef4edb2cafb0829f6e8fa39ebfbebf6ce365f02fcb52e8d05"
     },
     "Máku": {
       "url": "data/24c9b9d9598adb36.json.gz",
@@ -1477,8 +1477,8 @@
     "Nakh-Daghestanian": {
       "url": "data/37a0a6e9a845b5de.json.gz",
       "forms": 127443,
-      "bytes": 6594809,
-      "sha256": "55e1d655efc10a5698fc251a0576f4301c87e1e49000a2659977ef08b260e0b4"
+      "bytes": 6594789,
+      "sha256": "05d0d683531eaddd0ee75f82faddfe4b05ef6affdd10cc1387377ecd3c328a0b"
     },
     "Nambiquaran": {
       "url": "data/298822857c8f0cf2.json.gz",
@@ -1501,8 +1501,8 @@
     "Narrow Talodi": {
       "url": "data/3e4e896a32c00b30.json.gz",
       "forms": 213,
-      "bytes": 11112,
-      "sha256": "ba169f3f2c3ad1c9dad52d26ad548b279ce25a68d2cfeec61a2072264abdb429"
+      "bytes": 11145,
+      "sha256": "677d20bb92d74e3c02cc532acd25f1299a4c7632af097b68a5ba91813fe2e88e"
     },
     "Natchez": {
       "url": "data/63fd26c9fdd0edcc.json.gz",
@@ -1513,8 +1513,8 @@
     "Ndu": {
       "url": "data/fee218486e2ba13f.json.gz",
       "forms": 1396,
-      "bytes": 69834,
-      "sha256": "ce4ef76b30ca0b35e546a4f4299965c310b428a970f2009cbe1dd4576788e5b9"
+      "bytes": 69825,
+      "sha256": "a39545782c1a3ae4f8cf1a0990739e44d16fc77521f72013c338d39c0052f001"
     },
     "Nihali": {
       "url": "data/95144bba35d1c9ac.json.gz",
@@ -1525,8 +1525,8 @@
     "Nilotic": {
       "url": "data/a0e1d797fb95db53.json.gz",
       "forms": 2167,
-      "bytes": 113474,
-      "sha256": "a4ec3f1b8b03c4afaf7b78e2933a51763932bf9fb222af9266609ac6d96ab058"
+      "bytes": 113549,
+      "sha256": "63602edb2904b3f4e8967a350220759148f7f45b7b04580d0e3da1a954ebde75"
     },
     "Nimboranic": {
       "url": "data/a85b3eeaa2bac387.json.gz",
@@ -1549,8 +1549,8 @@
     "North Halmahera": {
       "url": "data/41c69f0ad6725ac8.json.gz",
       "forms": 1151,
-      "bytes": 63991,
-      "sha256": "b4d65630a3fc3dc6cd77f3e0405662a186352d38c5861fd58d40105594274d8b"
+      "bytes": 63963,
+      "sha256": "0ba14750157a97619fa5804da69f67a696059d359c37fc1073e46d15e06840f1"
     },
     "North-Eastern Tasmanian": {
       "url": "data/f31397d736a3d96b.json.gz",
@@ -1561,26 +1561,26 @@
     "Nubian": {
       "url": "data/d9471aaea2af3265.json.gz",
       "forms": 2081,
-      "bytes": 88045,
-      "sha256": "8631e975062efee2842b6915f6280ba541068e9c25421810cfafaa3de48d03c9"
+      "bytes": 88060,
+      "sha256": "dd7302b783be72546970c6359616ae18c5dd2e03daf7ee28b9072f6e5f758e06"
     },
     "Nuclear Torricelli": {
       "url": "data/09b438f1ca314b8f.json.gz",
       "forms": 2683,
-      "bytes": 138058,
-      "sha256": "54f140bf2b98652f405def5be41afd043b304a292306174dff74f7ce46ab4994"
+      "bytes": 138010,
+      "sha256": "bb95e7aa1b98ffb7116e6497184592a82b65c0ff64315ce320b8b10b73a58634"
     },
     "Nuclear Trans New Guinea": {
       "url": "data/9ed2d3113f8dc361.json.gz",
       "forms": 82312,
-      "bytes": 4148040,
-      "sha256": "74634d60cb6ba46e8a0a5a9d3f01e2a2fe52b09daa936e27408e2acb59759a2b"
+      "bytes": 4147985,
+      "sha256": "9180e44a0c89f83bf45c2df94f68c2e623826fd927172ffef88053c9d4e8ab70"
     },
     "Nuclear-Macro-Je": {
       "url": "data/873d62c9ec4be884.json.gz",
       "forms": 3508,
-      "bytes": 221184,
-      "sha256": "4bc4133fc1c0601321d8839a6acbfb3fd9c798704286bffd3431f53bb1ff0dcc"
+      "bytes": 221122,
+      "sha256": "fb2000f7e86b6dcc4e36b98ead050decd021bfd07bdab8f45cb968cadf2f545e"
     },
     "Nyimang": {
       "url": "data/03d1b09d14b9389c.json.gz",
@@ -1615,8 +1615,8 @@
     "Otomanguean": {
       "url": "data/9a2787a9bf3b19ea.json.gz",
       "forms": 20010,
-      "bytes": 1209465,
-      "sha256": "08866e9cb0ccc79eb7e241259533962cdbce503e8b51cf46711ce010fdfc6aa2"
+      "bytes": 1209285,
+      "sha256": "36c95122eb9da1442c098006b135a47c83012bbbbf2c9f411da5c5868068d75f"
     },
     "Oyster Bay-Big River-Little Swanport": {
       "url": "data/806183708e4b6385.json.gz",
@@ -1627,8 +1627,8 @@
     "Pahoturi": {
       "url": "data/4646c9c6deadeae4.json.gz",
       "forms": 2778,
-      "bytes": 119047,
-      "sha256": "aaeadc7ac97dbdf1248cdba270f7628afc80bc9ab41309038d38dd66e720e961"
+      "bytes": 119027,
+      "sha256": "43b928533bf407a41c6e27db0c6790377863d4ba3b134eb0d88844a7223e923e"
     },
     "Palaihnihan": {
       "url": "data/31974c7f11cd1fb3.json.gz",
@@ -1639,8 +1639,8 @@
     "Pama-Nyungan": {
       "url": "data/79b9f2a581179760.json.gz",
       "forms": 45595,
-      "bytes": 2793743,
-      "sha256": "29fb22a0061f55bc1ec51a72c062b7c723afa1401125f931f0b4ddccf5f5b70d"
+      "bytes": 2793636,
+      "sha256": "f383dad6495c26ffa9257eb285a33ecf8c35202c95275120f484915fe54ff550"
     },
     "Pano-Tacanan": {
       "url": "data/df8fbde2291c2fb9.json.gz",
@@ -1687,8 +1687,8 @@
     "Pidgin": {
       "url": "data/8587fa3cfd777fef.json.gz",
       "forms": 177,
-      "bytes": 11826,
-      "sha256": "564fc3867a947daf4838a7c7a8460458493d6f4d0b002dee7a5c4c57dc3471de"
+      "bytes": 11806,
+      "sha256": "e0baf06ea585538485eb1b9775f8b728693f8343b7c7c3a9e4fd960a46018a1c"
     },
     "Pirahã": {
       "url": "data/18daa96a7c30db57.json.gz",
@@ -1759,14 +1759,14 @@
     "Ramu": {
       "url": "data/be49833dedc8e451.json.gz",
       "forms": 1196,
-      "bytes": 64647,
-      "sha256": "19f45ab7cc9c6ee819c3177706ac2c8420228a00efe51efadd595070e3550288"
+      "bytes": 64663,
+      "sha256": "b86e8574795e6ea7e02c2a985a28e901bed1e5ad89327fb29bc065e067e3f21e"
     },
     "Rashad": {
       "url": "data/22b85bc438bb9278.json.gz",
       "forms": 57,
-      "bytes": 3558,
-      "sha256": "e896048dcea845d470df7cfcd18d82ee652be2315b3eb59c52917948f830bb5b"
+      "bytes": 3573,
+      "sha256": "ff8490b605ba49154cef2468879ec23d8a3f63423657655b930bde2e9ff882bb"
     },
     "Sahaptian": {
       "url": "data/440008687e2ee9a1.json.gz",
@@ -1873,20 +1873,20 @@
     "Sign Language": {
       "url": "data/6741e6ac0f599dbc.json.gz",
       "forms": 149,
-      "bytes": 10201,
-      "sha256": "e4f353494444ff8f1adda621c8ee780838818420a712f2bdadb2e2205e81ff48"
+      "bytes": 10224,
+      "sha256": "c66dcaae0f607020e21e3b560d983d95f9013b02fa10bb8e43296537b9476a13"
     },
     "Sino-Tibetan": {
       "url": "data/0389174d622b025f.json.gz",
       "forms": 194567,
-      "bytes": 10267863,
-      "sha256": "6995bee888b746a272f8d8a1d748ecc1fa5247d0baa3669fa5a2eb590199e302"
+      "bytes": 10267586,
+      "sha256": "509aaaa074946756565fd8206547baf5645b6a232fd376d95ba94b517c09dd11"
     },
     "Siouan": {
       "url": "data/6989a91746da4686.json.gz",
       "forms": 977,
-      "bytes": 49351,
-      "sha256": "0a8ed4fa7a7e3b4a6c68b82be069544c31b68bc48a671d1892a5daf01ba70d50"
+      "bytes": 49360,
+      "sha256": "12572dd572b9bf80c636eeb941a494317a4ce7e5853323fed5413f3c3e01ced7"
     },
     "Siuslaw": {
       "url": "data/4689b1fe7a08d564.json.gz",
@@ -1939,14 +1939,14 @@
     "Southern Daly": {
       "url": "data/cfe7beea70e12fb0.json.gz",
       "forms": 216,
-      "bytes": 10700,
-      "sha256": "240221d314692cecb408f4090cd479c71aed4cbcf02d1f72f600e365b984502b"
+      "bytes": 10692,
+      "sha256": "b7848ff7b9b56118bd3a5710561a2d83d57c73a9612d186435826bdd312c17db"
     },
     "Speech Register": {
       "url": "data/866afa4dbb4c3bcc.json.gz",
       "forms": 363,
-      "bytes": 19095,
-      "sha256": "aea58ea840def550d04ed9f33215d3d9ca4372cb7c8368e801e01a6a1b2b32cc"
+      "bytes": 19052,
+      "sha256": "f6a9f092931d3117e4881cea0723f7f8864f21e58f3c780cf785781a4845236e"
     },
     "Suki-Gogodala": {
       "url": "data/f63d67a8178e3ed4.json.gz",
@@ -1987,8 +1987,8 @@
     "Tai-Kadai": {
       "url": "data/9fed3a25d4b10828.json.gz",
       "forms": 64656,
-      "bytes": 2928950,
-      "sha256": "9a63c7812ede4cbfe18e128737b8731e6462df5c7a8e45f20ea2affc5ada9382"
+      "bytes": 2928892,
+      "sha256": "7a1b09579c5ab26556e145f74a0fa0f573321db16948b5152012d383b63c0094"
     },
     "Taiap": {
       "url": "data/5ab9ee2d6b81d3d1.json.gz",
@@ -2005,14 +2005,14 @@
     "Tamaic": {
       "url": "data/3df07ea746cf1dc6.json.gz",
       "forms": 60,
-      "bytes": 3521,
-      "sha256": "516c3fb9c8ec270cb4a60448f8668e03038decfb6307a5903f0e1594da9b4dcd"
+      "bytes": 3537,
+      "sha256": "9b92f92ac9ab4dd0a9eafceac9d34c1c553fae1fb92ee8e02f78acaa0125b56e"
     },
     "Tambora": {
       "url": "data/4dda3045111572ce.json.gz",
       "forms": 1,
-      "bytes": 311,
-      "sha256": "d3bfbb2c00be19279abf3392ea651ce9617061ee3b4080e1ec9a037874c136d9"
+      "bytes": 321,
+      "sha256": "e9b4df4e1e1eb8f8e15cc8bb77df2931432bab17e33ed74d9ea93b6eb1e369b4"
     },
     "Tanahmerah": {
       "url": "data/5591efc8d9be32a6.json.gz",
@@ -2023,8 +2023,8 @@
     "Tangkic": {
       "url": "data/61bc21c2735b2419.json.gz",
       "forms": 342,
-      "bytes": 17661,
-      "sha256": "a99247e8969240635c85e42a8da8fc941aa45194a1bf4a1db29fffb9115939fd"
+      "bytes": 17651,
+      "sha256": "5fa77c6a3b879a3b0b3789522d2a124427be0cc5e208d08ba4b4deae9537516d"
     },
     "Tarascan": {
       "url": "data/d3dd8945e1e38760.json.gz",
@@ -2035,8 +2035,8 @@
     "Taruma": {
       "url": "data/52fd30c939f22102.json.gz",
       "forms": 1,
-      "bytes": 310,
-      "sha256": "6d96378e077a71b59319fc76ad36966e85021a75a1c9a879092070a18a6b91ab"
+      "bytes": 318,
+      "sha256": "3a87e695d5c9130c22a7cc336bb66cbdc225d96ef0f3f594386a9314bce1f03b"
     },
     "Tauade": {
       "url": "data/844a29718a68e28d.json.gz",
@@ -2089,8 +2089,8 @@
     "Timor-Alor-Pantar": {
       "url": "data/b3f87c6ad747ac1a.json.gz",
       "forms": 7955,
-      "bytes": 461025,
-      "sha256": "b0a23d1687969a2ee180770bbd383acd50d74cfde03d5d5e1706449c35b774df"
+      "bytes": 461004,
+      "sha256": "e1d83e16949d4342958440069323795db0af92fb912177b20f0d4d3c4ec3ee29"
     },
     "Timucua": {
       "url": "data/c388e30b63fbdbf0.json.gz",
@@ -2143,14 +2143,14 @@
     "Tsimshian": {
       "url": "data/58be8c6fdea274cf.json.gz",
       "forms": 1230,
-      "bytes": 55817,
-      "sha256": "cbac09c9121c5dcc0468ff0984a7b09a521531594d945faf40d62ea76b466417"
+      "bytes": 55810,
+      "sha256": "b57c19debb74c259e98e925b2e8174f53a1f6170ee9683e56e01b70903803ebd"
     },
     "Tucanoan": {
       "url": "data/c55373024c0fdde1.json.gz",
       "forms": 8039,
-      "bytes": 470227,
-      "sha256": "fa16f6ee21665b042cad32cbff7995c534eef16b4306a959dcc02c7940fb4080"
+      "bytes": 470217,
+      "sha256": "513a5ef9597a1ce8dca3a7ee3c2e083ba56887528411e16b750685d4f0d0f69e"
     },
     "Tungusic": {
       "url": "data/f88b955bd91de346.json.gz",
@@ -2167,8 +2167,8 @@
     "Tupian": {
       "url": "data/561ad2199798c356.json.gz",
       "forms": 23825,
-      "bytes": 1483586,
-      "sha256": "eb4c114598df5ac293c4e059bd555c63df699832a8bc1d73f5c788381f7ce6ea"
+      "bytes": 1483574,
+      "sha256": "6e231810ed13ebdc01fb6924969cdd9bfaf36bb93796d5f9169526d5989de19a"
     },
     "Turama-Kikori": {
       "url": "data/45bb21e4787773af.json.gz",
@@ -2179,26 +2179,26 @@
     "Turkic": {
       "url": "data/1da2cc9e68af7fe5.json.gz",
       "forms": 37670,
-      "bytes": 2188889,
-      "sha256": "371f15440a48de91f464ffcdc56d4f04240e0b9a64c1068df26cddf516571cc5"
+      "bytes": 2188766,
+      "sha256": "6d16820232ebb14bb8f7cf0b0fe938107c8ff60a3ddd8636beedddd1454989c7"
     },
     "Tuu": {
       "url": "data/abffd7eebe3f481f.json.gz",
       "forms": 708,
-      "bytes": 40068,
-      "sha256": "b1b45cf3bd139772d5e7793113daf7f9ea5b44b5c6e5de6b9f5237f975efb4cb"
+      "bytes": 40076,
+      "sha256": "637468430ee515224767724d0139187bb4d5083635f3e825cc4b39bf908cf0c6"
     },
     "Unattested": {
       "url": "data/e22d6ea2ce3374be.json.gz",
       "forms": 49,
-      "bytes": 3233,
-      "sha256": "00be6f825dc292850285fcbc8efc2aee6027b90dd7ac4caaabbc0da965b4ca19"
+      "bytes": 3219,
+      "sha256": "13de5bd2d188401641cd700842ef4f0e9b9351ee3c1734450126a9429e5dc97c"
     },
     "Unclassifiable": {
       "url": "data/80972a618ef07c68.json.gz",
       "forms": 35,
-      "bytes": 3281,
-      "sha256": "6305970b6db49a4dfc7ee068c9486c67da8f1a646046ba224381a1ea997ce1f5"
+      "bytes": 3273,
+      "sha256": "4895cc3cc1f9d5673cbeb47b953e813cfce3f43ab3f300380d562bb9dd408f75"
     },
     "Unclassified": {
       "url": "data/1372a3810da5224a.json.gz",
@@ -2209,8 +2209,8 @@
     "Uralic": {
       "url": "data/d6bb4946dbc55aea.json.gz",
       "forms": 21762,
-      "bytes": 1810265,
-      "sha256": "2956c3b938bf3534415dd1a8059beba26f15d25e8ebdfb21b6940f23fb3f5e02"
+      "bytes": 1810161,
+      "sha256": "43a543e68f7b1729bd0a0757f9dec12efd6d2459d744a0137a502d66037283af"
     },
     "Urarina": {
       "url": "data/6cfbac45dfeae3db.json.gz",
@@ -2233,8 +2233,8 @@
     "Uto-Aztecan": {
       "url": "data/dedba43cc71437fd.json.gz",
       "forms": 15584,
-      "bytes": 849804,
-      "sha256": "ba593e8f91006e97cd40404abce653591ec6f9df61813dcd05edf3630887e349"
+      "bytes": 849754,
+      "sha256": "287b325485221e9901d1b560e71aa14a0f61b4006b0d3f1a71972f9412cbc9fe"
     },
     "Vilela": {
       "url": "data/b651d91f2d83a113.json.gz",
@@ -2245,8 +2245,8 @@
     "Wadjiginy": {
       "url": "data/db1fe325b500dab4.json.gz",
       "forms": 1,
-      "bytes": 308,
-      "sha256": "77fa16e53bbdd78d4c0cdf37ae9dddca62a6b699f6dcaad0c647b55796969104"
+      "bytes": 318,
+      "sha256": "2641c3bdef4ba19c183bfba6f165804d0d643fd86b8558d2aee24cc45a961fd3"
     },
     "Wageman": {
       "url": "data/6bf33ad4b2b11bbf.json.gz",
@@ -2299,8 +2299,8 @@
     "Western Daly": {
       "url": "data/44c0e8b2f39b4ecb.json.gz",
       "forms": 252,
-      "bytes": 12211,
-      "sha256": "27d583731406b86b2285067dd366b4511df6e9a80b59c5aa296f3f4f10d16625"
+      "bytes": 12192,
+      "sha256": "f804f6719b6e17be826d6e97742cdf5729a9e1e3ca3b2d3b80b280a896b3a5d6"
     },
     "Western Tasmanian": {
       "url": "data/11eba8a2596885f4.json.gz",
@@ -2311,8 +2311,8 @@
     "Wintuan": {
       "url": "data/cec7fba92990ff44.json.gz",
       "forms": 489,
-      "bytes": 25817,
-      "sha256": "3d1dd9c6dc24a591f0f590f1abfa74f568a80e0a08494ca06891405a6a4cb09b"
+      "bytes": 25830,
+      "sha256": "3a4bdadd5debdca188770c21ce2c2be0be69835ca93c0fc24a267f52ab358892"
     },
     "Wiru": {
       "url": "data/1a85fba0508ebeed.json.gz",
@@ -2359,14 +2359,14 @@
     "Yanomamic": {
       "url": "data/c6e1e904d967f802.json.gz",
       "forms": 1777,
-      "bytes": 99771,
-      "sha256": "311e60ee02a9a5f26df860830bdc63cdd571f6248f29a5b4cbcfed57eb07f908"
+      "bytes": 99760,
+      "sha256": "7886faa51561f58a43cde3f6c7f86ebfb86659a5b41f4e88504cd075eb626a16"
     },
     "Yareban": {
       "url": "data/c283c43b9c931bb7.json.gz",
       "forms": 410,
-      "bytes": 20674,
-      "sha256": "1b0f6ea9a181c3d37677c14ece5eff25e55ab83f0ec4a0a0a38cbfc004c85545"
+      "bytes": 20666,
+      "sha256": "3340cacba7625f61c593e1899eca1588ad0f44927797ef67a62387f97a7030ab"
     },
     "Yawa-Saweru": {
       "url": "data/47c6b86307611d93.json.gz",
@@ -2383,8 +2383,8 @@
     "Yeniseian": {
       "url": "data/98f81a2401f02b78.json.gz",
       "forms": 1184,
-      "bytes": 60217,
-      "sha256": "c1dbc990559b49354f04de53e9db38ffb4c15d02ca31d49913188f056ad7e119"
+      "bytes": 60211,
+      "sha256": "7188c6ecd6aede971ff3bacdd58870f31d5f49d234192c71849e17c1249a964d"
     },
     "Yerakai": {
       "url": "data/5d3bd0f79dcbfea9.json.gz",
@@ -2461,8 +2461,8 @@
   },
   "catalog": {
     "url": "data/catalog.json.gz",
-    "bytes": 5801496,
-    "sha256": "ff4ddc0929867e17d04513061e424bf8c2f84ab6bf0ad9537c236230f69f6f75"
+    "bytes": 5800869,
+    "sha256": "6956f2e38fe3b1d54778127c300db55b1aa3e715a933625e742bf675c65033f6"
   },
   "core_count": 161,
   "source_files": {
@@ -2540,26 +2540,26 @@
     ]
   },
   "concept_rows": {
-    "url": "data/concept-rows/f8aa9076f7d973cb6e634420/manifest.json",
-    "bytes": 929042,
-    "sha256": "152f741492dce66cbec696dc8ca89ca0be0a8e8faedc40bedbfedcff4a13a518",
-    "build_id": "f8aa9076f7d973cb6e634420"
+    "url": "data/concept-rows/1c2fca4322b1026ec1ef5f42/manifest.json",
+    "bytes": 929046,
+    "sha256": "9d0a2f4b8b16ef4ade2fb51b2ccef66377e5e06c8133dcd05034b6f06467b2d7",
+    "build_id": "1c2fca4322b1026ec1ef5f42"
   },
   "colexification": {
-    "url": "data/colexification/df2109b3879099b439719641/manifest.json",
-    "sha256": "79087fc60dc341f23ede2a9e221e10c8d1bf032021c98ca2b75c5278326cd24a",
+    "url": "data/colexification/3d285f92bcd7d9facf547b45/manifest.json",
+    "sha256": "fdcba076f719a04385a084841592e2564fccddaa3b3e1e41565b6464ca4f26f0",
     "bytes": 553219,
     "schema": 1,
-    "build_id": "df2109b3879099b439719641",
+    "build_id": "3d285f92bcd7d9facf547b45",
     "subgraphs": {
-      "url": "data/colexification-graphs/f022f7b0eb8e8fb500b79ac2/manifest.json",
-      "sha256": "413943db370a3406a70ab26dd4f9e8038b6fedfd01992b326c7fbc1929861d78",
+      "url": "data/colexification-graphs/bfddc764e79da3711a69197a/manifest.json",
+      "sha256": "9e6ea5322abde25aaf1ea0c48a143c53383ad58ef79fa41a763f70bda2c993fc",
       "bytes": 502524
     },
     "communities": {
-      "url": "data/colexification-communities/34129820be138f5b72a85e07/manifest.json",
+      "url": "data/colexification-communities/0221497dbba12251610b8a34/manifest.json",
       "bytes": 520888,
-      "sha256": "dbfca0e9c50e86f6b36ff81c06ad1cfcd9789fdd325c93f6c07624fb8b228ea7"
+      "sha256": "4a63ebbb3779c15a7c11a1e122cfe0820244cab3871fd4a00bb23b7e7ef62a20"
     }
   }
 }

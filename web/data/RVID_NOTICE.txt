@@ -15,10 +15,10 @@ Other data components retain their own per-source terms. The repository code's
 MIT license does not relicense the RVID data.
 
 Corresponding source, review and reproducible transformation:
-https://github.com/tresoldi/arcaverborum/tree/master/src/arcaverborum/sources/rvid.py
-https://github.com/tresoldi/arcaverborum/blob/master/src/arcaverborum/data/rvid_source.json
-https://github.com/tresoldi/arcaverborum/blob/master/docs/romance_r04_review_2026-10-28.csv
-https://github.com/tresoldi/arcaverborum/blob/master/scripts/stage_rvid.py
+https://github.com/arcaverborum/arcaverborum/tree/master/src/arcaverborum/sources/rvid.py
+https://github.com/arcaverborum/arcaverborum/blob/master/src/arcaverborum/data/rvid_source.json
+https://github.com/arcaverborum/arcaverborum/blob/master/docs/romance_r04_review_2026-10-28.csv
+https://github.com/arcaverborum/arcaverborum/blob/master/scripts/stage_rvid.py
 The source JSON pins SHA256 for all original tables, README and license.
 Reproduce outside intake with scripts/stage_rvid.py --fetch. The complete
 original snapshot is publicly available at the pinned GitLab commit above.

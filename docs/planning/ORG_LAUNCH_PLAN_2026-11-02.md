@@ -29,6 +29,17 @@ Checklist steps 1–6 are done. Tiago approved the staged trees on 2026-11-03
   `site`/`live` deploy workflows are disabled while private, to keep their
   crons off the 2,000-minute private allowance; enable them at go-public.
 - A test PR from a second account is still pending (no second account yet).
+- **Release `A-2026-11-03` cut** from commit `ac575639` (private repo): tiers
+  full/redistributable/by (2,120,263 / 2,093,998 / 1,646,248 records),
+  snapshot, site bundle, `SHA256SUMS`. Clean-room proof: 32,511/32,511 files
+  identical. luangthongkumkaren is CC BY 4.0 (author confirmed 2026-11-03).
+- The first GitHub master build failed on `nub-xokleng`: the runner lacked
+  `libutf8proc`, so merkmal compiled its fallback normalizer (decomposed
+  `ỹ`). Fixed in PR #3 (CI installs it, Arca refuses a fallback merkmal);
+  upstream issue tresoldi/merkmal#3. The master build then passed and
+  published the rolling `live` pre-release (`d798bb74`).
+- Next: go public (repos, then branch protection, Pages, enable the `site`/
+  `live` deploy workflows), DNS, archive the old repo.
 
 - **Build integrity:** `update` fails on any failed variety, `aggregate` refuses
   stale or unbuilt constructions, three source-less identities are `dormant`,
