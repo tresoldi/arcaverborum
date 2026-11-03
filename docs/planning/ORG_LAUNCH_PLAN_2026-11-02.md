@@ -55,6 +55,13 @@ Checklist steps 1–6 are done. Tiago approved the staged trees on 2026-11-03
   `live.arcaverborum.org` on `arcaverborum/live`; DNS: apex A/AAAA to GitHub
   Pages, `live` CNAME to `arcaverborum.github.io`; enforce HTTPS; re-enable
   both deploy workflows. Then archive the old repo.
+- **While waiting for DNS (2026-11-03):** first-look guide for invited editors
+  (`arcaverborum/.github` `FIRST_LOOK.md`, linked from the profile); source
+  extensions merged (PR #4: `extensions/<dataset>/`, fail-closed validation,
+  CI rebuild); letters to the rights holders of `kogansemitic` and
+  `williamsonbenuecongo` drafted for Tiago (the recipient of the 1973 Williamson
+  wordlist letter is still to be identified). When editors' logins arrive:
+  `editors.csv`, an `editors` team with write access.
 
 - **Build integrity:** `update` fails on any failed variety, `aggregate` refuses
   stale or unbuilt constructions, three source-less identities are `dormant`,
